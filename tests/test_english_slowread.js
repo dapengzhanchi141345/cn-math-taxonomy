@@ -108,9 +108,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     assert.ok(/s\.addEventListener\('click', function \(\) \{ tapWord\(i\); \}\)/.test(app));
   });
 
-  await test('sw 升到 v49 且清单仍含英语文件', () => {
+  await test('sw 升到 v50 且清单仍含英语文件', () => {
     const sw = read('sw.js');
-    assert.ok(/var VERSION = 'v49';/.test(sw));
+    assert.ok(/var VERSION = 'v50';/.test(sw));
     ['english/app.js', 'assets/english.js', 'data/english/days.json'].forEach((f) => assert.ok(sw.includes("'" + f + "'"), f));
   });
 

@@ -233,7 +233,7 @@
     var want = wantEdition();
     if (want !== 'renjiao') {
       try {
-        if (!hujiaoP) hujiaoP = await Ed.load({ base: '../', version: want, subject: 'math', stage: 'primary' });
+        if (!hujiaoP) hujiaoP = await Ed.loadMerged({ base: '../', version: want, subject: 'math' });
         P = hujiaoP;
       } catch (error) {
         P = null;

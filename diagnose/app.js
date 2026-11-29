@@ -377,7 +377,7 @@
     const want = subject === 'math' ? CC.currentEdition('math') : 'renjiao';
     if (want !== 'renjiao' && !ED.P) {
       const label = want === 'hujiao' ? '沪教版' : want === 'qingdao' ? '青岛版' : want;
-      try { ED.P = await Ed.load({ base: '../', version: want, subject: 'math', stage: 'primary' }); }
+      try { ED.P = await Ed.loadMerged({ base: '../', version: want, subject: 'math' }); }
       catch (e) { throw new Error(label + '册次文件加载失败，请刷新重试（不会退回人教版册次）：' + (e && e.message || e)); }
     }
     ED.on = want !== 'renjiao';
@@ -405,14 +405,19 @@
     return PL() ? Ed.filterByProgress(D.graph, PL(), ids, progress, curGrade) : E.filterByProgress(D.graph, ids, progress, curGrade);
   }
   function chapSummary() { return E.chapterSummary(D.graph, session, PL() ? Ed.chapterView(PL()) : undefined); }
-  /* 整年级 / 整册目标池：沪教版只认小学一至五年级，六年级与初中以上走空态并说明原因 */
+  /* 整年级 / 整册目标池：人教版用引擎自己的年级；版本映射层（沪教/青岛）按落点取，
+   * 小学一—六与初中七—九都认（青岛版初中已收录）；高中（十—十四年级）该版本未收录，走空态说明。 */
   function scopeTargets(scope) {
     const P = PL();
     if (!P) return E.gradeTargets(D.graph, scope, subject);
-    if (Ed.isPrimaryScope(scope)) return Ed.gradeTargets(D.graph, P, scope, subject);
-    return { ids: [], volumes: [], label: scope, empty: true, reason: Ed.BEYOND_PRIMARY_NOTE };
+    if (Ed.scopeGrade(scope)) return Ed.gradeTargets(D.graph, P, scope, subject);
+    return { ids: [], volumes: [], label: scope, empty: true, reason: P.version === 'qingdao' ? Ed.QD_BEYOND_NOTE : Ed.BEYOND_PRIMARY_NOTE };
   }
-  function scopeLabel(g) { return PL() ? '沪教版 ' + g.label : g.label; }
+  function scopeLabel(g) {
+    if (!PL()) return g.label;
+    const want = subject === 'math' ? CC.currentEdition('math') : 'renjiao';
+    return (want === 'hujiao' ? '沪教版' : want === 'qingdao' ? '青岛版' : '人教版') + ' ' + g.label;
+  }
 
   function buildTree(topics) {
     const vols = {};

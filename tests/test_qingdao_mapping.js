@@ -72,4 +72,32 @@ test('覆盖率（只打印）', () => {
   assert.ok(n <= denom.length);
   console.log('       覆盖率 %d/%d（草稿全文对应）', n, denom.length);
 });
+
+/* ---------------------------------------------------------------- 初中（middle） */
+const MFILE = path.join(ROOT, 'data/editions/qingdao-math-middle.json');
+test('初中映射文件存在（六三制 7–9 年级）', () => {
+  assert.ok(fs.existsSync(MFILE), 'data/editions/qingdao-math-middle.json 不存在');
+  const mraw = fs.readFileSync(MFILE, 'utf8');
+  const m = JSON.parse(mraw);
+  assert.ok(m.version === 'qingdao' && m.subject === 'math' && m.stage === 'middle', 'version/subject/stage');
+  assert.equal(path.basename(MFILE), 'qingdao-math-middle.json');
+  assert.ok(m.entries && typeof m.entries === 'object', 'entries');
+  const Ed = require('../assets/edition.js');
+  assert.strictEqual(Ed.mappingPath('qingdao', 'math', 'middle'), 'data/editions/qingdao-math-middle.json');
+  const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('data/editions/qingdao-math-middle.json'), 'sw.js DATA 预缓存含初中映射');
+
+  const mids = topics.filter((t) => /^cnm_\d+$/.test(t.id) && !t.id.match(/^cnm_p/) && t.grade >= 7 && t.grade <= 9 && !t.external);
+  for (const [id, e] of Object.entries(m.entries)) {
+    const t = byId.get(id);
+    assert.ok(t && !t.external && t.grade >= 7 && t.grade <= 9, id + ' 必须是初中数学知识点');
+    assert.ok(Number.isInteger(e.grade) && e.grade >= 7 && e.grade <= 9, id + ' grade');
+    assert.ok(e.term === 1 || e.term === 2, id + ' term');
+    assert.ok(typeof e.unit === 'string' && e.unit.trim(), id + ' unit');
+    for (const k of ['chapter', 'note']) if (k in e) assert.ok(typeof e[k] === 'string' && e[k].trim(), id + ' ' + k);
+  }
+  // 全覆盖：每个初中知识点都要有青岛版落点
+  for (const t of mids) assert.ok(t.id in m.entries, '漏落点 ' + t.id + '（' + t.name + '）');
+  console.log('       初中覆盖率 %d/%d，条目 %d 条', mids.length, mids.length, Object.keys(m.entries).length);
+});
 console.log('\n' + passed + ' passed');

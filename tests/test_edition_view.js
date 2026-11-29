@@ -106,7 +106,11 @@ test('六年级：池为空并带预备年级说明，不去取人教六年级�
     assert.strictEqual(g.empty, true);
     assert.match(g.reason, /预备年级/);
   });
-  assert.strictEqual(Ed.gradeTargets(G, P, '七上'), null);
+  // 沪教版没有初中对照：七~九年级给空池 + 说明，而不是 null；高一仍 null
+  const g7 = Ed.gradeTargets(G, P, '七上');
+  assert.deepStrictEqual(g7.ids, []);
+  assert.strictEqual(g7.empty, true);
+  assert.match(g7.reason, /暂未收录/);
   assert.strictEqual(Ed.gradeTargets(G, P, '高一'), null);
   assert.strictEqual(Ed.isPrimaryScope('六年级'), true);
   assert.strictEqual(Ed.isPrimaryScope('七上'), false);
