@@ -517,6 +517,11 @@
   /* ---------------------------------------------------------------- 浏览器挂接 */
   if (typeof window === 'undefined' || typeof document === 'undefined' || !window.CnmAccount) return;
   var account = window.CnmAccount;
+  /* 本地账号模式：没有云端可同步，不建引擎、不挂钩子（数据本来就全在本机）。 */
+  if (account.authMode && account.authMode() === 'local') {
+    window.CnmSyncEngine = null;
+    return;
+  }
   var watch = {};
   NAMES.forEach(function (n) { watch[DATASETS[n]] = true; });
   var engine = createEngine({

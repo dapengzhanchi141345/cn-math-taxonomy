@@ -8,6 +8,63 @@
   var DEFAULT_API = 'https://api.math.pansgo.com';
   var COOLDOWN_SEC = 60;
 
+  /* 本地账号模式（本 fork 默认开启）：邮箱 + 密码注册/登录，账号与会话只存本机 localStorage，
+   * 不发任何网络请求、不连云端。档案/诊断/错题本本来就存本机，登录后只是把邮箱记在这台设备上。
+   * 云端版（方案A）就绪后把 LOCAL_MODE 改为 false（并配 window.CNM_API_BASE）即可切回邮件验证码登录。 */
+  var LOCAL_MODE = true;
+  var LS_USERS = 'cnmLocalUsers.v1';
+  var LS_SESSION = 'cnmLocalSession.v1';
+
+  function localUsers() { try { var o = JSON.parse(lsGet(LS_USERS)); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+  function localUser(email) { return localUsers()[String(email).toLowerCase()]; }
+  function localSession() {
+    try {
+      var s = JSON.parse(lsGet(LS_SESSION));
+      if (s && typeof s.email === 'string' && localUser(s.email)) return s;
+    } catch (e) { /* 损坏当作没登录 */ }
+    return null;
+  }
+  function localSave(email) { lsSet(LS_SESSION, JSON.stringify({ email: email, at: Date.now() })); }
+  function localDrop() { lsRemove(LS_SESSION); }
+  function hashPassword(pass, salt) {
+    var raw = salt + '|' + pass;
+    if (window.crypto && window.crypto.subtle) {
+      return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw)).then(function (buf) {
+        return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+      });
+    }
+    var h = 5381;
+    for (var i = 0; i < raw.length; i++) h = ((h << 5) + h + raw.charCodeAt(i)) | 0;
+    return Promise.resolve('fnv' + (h >>> 0).toString(16));
+  }
+  function localRegister(email, pass) {
+    email = String(email).trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return Promise.resolve({ ok: false, error: '请填写正确的邮箱。' });
+    if (String(pass).length < 4) return Promise.resolve({ ok: false, error: '密码至少 4 个字符。' });
+    if (localUser(email)) return Promise.resolve({ ok: false, error: '这台设备上已有该邮箱，直接登录即可。', exists: true });
+    var salt = Math.random().toString(36).slice(2, 10);
+    return hashPassword(pass, salt).then(function (ph) {
+      var users = localUsers();
+      users[email] = { ph: ph, salt: salt, created: Date.now() };
+      lsSet(LS_USERS, JSON.stringify(users));
+      localSave(email);
+      return { ok: true, email: email };
+    });
+  }
+  function localLogin(email, pass) {
+    email = String(email).trim().toLowerCase();
+    var u = localUser(email);
+    if (!u) return Promise.resolve({ ok: false, error: '这台设备还没注册过这个邮箱，点「注册」建立账号。', register: true });
+    return hashPassword(pass, u.salt).then(function (ph) {
+      if (ph !== u.ph) return { ok: false, error: '密码不对，请重试。' };
+      localSave(email);
+      return { ok: true, email: email };
+    });
+  }
+  function localAction(email, pass) {
+    return localUser(email) ? localLogin(email, pass) : localRegister(email, pass);
+  }
+
   /* 接口地址：灰度时可在控制台 localStorage.setItem('cnmApiBase', 'https://xxx.workers.dev') 覆盖。 */
   function apiBase() {
     var v = window.CNM_API_BASE || lsGet('cnmApiBase') || DEFAULT_API;
@@ -24,8 +81,9 @@
     } catch (e) { /* 损坏当作没登录 */ }
     return null;
   }
-  function isLoggedIn() { return !!readSession(); }
-  function email() { var s = readSession(); return s ? s.email : ''; }
+  function isLoggedIn() { return LOCAL_MODE ? !!localSession() : !!readSession(); }
+  function email() { var s = LOCAL_MODE ? localSession() : readSession(); return s ? s.email : ''; }
+  function authMode() { return LOCAL_MODE ? 'local' : 'cloud'; }
 
   function emitAuth() {
     try { window.dispatchEvent(new CustomEvent('cnm:auth', { detail: { loggedIn: isLoggedIn(), email: email() } })); } catch (e) { /* 老浏览器 */ }
@@ -63,8 +121,9 @@
       return res;
     });
   }
-  /* 主动退出：先通知服务端作废令牌（尽力而为），本机数据保留。 */
+  /* 主动退出：本地模式只清本机登录态；云模式先通知服务端作废令牌（尽力而为）。本机数据都保留。 */
   function logout() {
+    if (LOCAL_MODE) { localDrop(); emitAuth(); return Promise.resolve(); }
     var pending = isLoggedIn() ? api('POST', '/auth/logout').catch(function () { /* 离线也照样退出 */ }) : Promise.resolve();
     lsRemove(SESSION_KEY);
     emitAuth();
@@ -72,6 +131,7 @@
   }
   /* 令牌被服务端拒绝（过期 / 被撤销）：只清本机会话。 */
   function expire() {
+    if (LOCAL_MODE) { localDrop(); }
     lsRemove(SESSION_KEY);
     emitAuth();
   }
@@ -166,7 +226,7 @@
     button.className = 'nav-link cnm-account-btn' + (on ? ' cnm-on' : '');
     button.textContent = '';
     if (on) {
-      dot = h('span', { class: 'cnm-dot', 'data-s': syncStatus.state === 'syncing' ? 'syncing' : (syncStatus.state === 'error' ? 'error' : 'ok'), 'aria-hidden': 'true' });
+      dot = h('span', { class: 'cnm-dot', 'data-s': LOCAL_MODE ? 'ok' : (syncStatus.state === 'syncing' ? 'syncing' : (syncStatus.state === 'error' ? 'error' : 'ok')), 'aria-hidden': 'true' });
       button.appendChild(dot);
       button.appendChild(h('span', { class: 'cnm-acc-email', text: email() }));
       button.setAttribute('aria-label', '账号：' + email());
@@ -174,8 +234,13 @@
       button.textContent = '登录';
       button.removeAttribute('aria-label');
     }
-    button.title = on ? email() + ' · ' + syncText() : '登录后可在多台设备间同步档案和错题（可选）';
-    hint.textContent = on ? syncShort() : '登录后换手机不丢';
+    if (LOCAL_MODE) {
+      button.title = on ? email() + ' · 本机账号（数据存这台设备）' : '注册/登录本机账号（可选）';
+      hint.textContent = on ? '本机保存' : '数据存本机';
+    } else {
+      button.title = on ? email() + ' · ' + syncText() : '登录后可在多台设备间同步档案和错题（可选）';
+      hint.textContent = on ? syncShort() : '登录后换手机不丢';
+    }
   }
 
   function closeDialog() {
@@ -194,7 +259,45 @@
     mask = h('div', { class: 'cnm-acc-mask', onclick: function (e) { if (e.target === mask) closeDialog(); } }, box);
     document.body.appendChild(mask);
     document.addEventListener('keydown', onKey, true);
-    if (isLoggedIn()) renderAccount(box); else renderEmail(box, '');
+    if (isLoggedIn()) renderAccount(box);
+    else if (LOCAL_MODE) renderLocalAuth(box, '');
+    else renderEmail(box, '');
+  }
+
+  /* 本地账号：邮箱 + 密码（注册/登录自适应，全在本机，不发网络请求）。 */
+  function renderLocalAuth(box, initial) {
+    var input = h('input', { type: 'email', id: 'cnm-acc-email', autocomplete: 'email', inputmode: 'email', placeholder: 'name@example.com', value: initial || '' });
+    var pass = h('input', { type: 'password', id: 'cnm-acc-pass', autocomplete: 'current-password', placeholder: '密码（至少 4 位）' });
+    var msg = h('p', { class: 'cnm-acc-msg', role: 'alert' });
+    var go = h('button', { type: 'button', class: 'cnm-primary', text: '登录' });
+    function refreshLabel() {
+      var em = input.value.trim().toLowerCase();
+      go.textContent = (em && localUser(em)) ? '登录' : '注册';
+    }
+    function submit() {
+      var a = input.value.trim(), p = pass.value;
+      if (!a || !p) { msg.textContent = '请填写邮箱和密码。'; return; }
+      go.disabled = true;
+      msg.className = 'cnm-acc-msg';
+      msg.textContent = '……';
+      localAction(a, p).then(function (res) {
+        if (res.ok) { emitAuth(); closeDialog(); return; }
+        msg.textContent = res.error;
+        go.disabled = false;
+      });
+    }
+    input.addEventListener('input', refreshLabel);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') pass.focus(); });
+    pass.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    go.addEventListener('click', submit);
+    box.replaceChildren(
+      h('h2', { id: 'cnm-acc-title', text: '登录 / 注册（本机账号）' }),
+      h('p', { text: '填邮箱和密码即可。登录后，这台设备记下这个邮箱；孩子档案、诊断记录、错题本和期末计划都保存在这台设备上（暂不同步到云，换设备需在那台设备上再注册一次）。不登录也能完整使用全部功能。' }),
+      h('label', { class: 'cnm-field', for: 'cnm-acc-email', text: '邮箱' }), input,
+      h('label', { class: 'cnm-field', for: 'cnm-acc-pass', text: '密码' }), pass, msg,
+      h('div', { class: 'cnm-acc-row' }, go, h('button', { type: 'button', text: '取消', onclick: closeDialog }))
+    );
+    input.focus();
   }
 
   function errorText(res) {
@@ -283,6 +386,17 @@
   }
 
   function renderAccount(box) {
+    if (LOCAL_MODE) {
+      box.replaceChildren(
+        h('h2', { id: 'cnm-acc-title', text: '我的账号（本机）' }),
+        h('p', { text: email() }),
+        h('p', { text: '本机账号：档案、诊断记录、错题本和期末计划都保存在这台设备上，暂不同步到云端。换设备使用需在那台设备上再注册一次（数据仍留在旧设备）。' }),
+        h('div', { class: 'cnm-acc-row' },
+          h('button', { type: 'button', text: '退出登录', onclick: function () { logout().then(closeDialog, closeDialog); } }),
+          h('button', { type: 'button', text: '关闭', onclick: closeDialog }))
+      );
+      return;
+    }
     var status = h('p', { text: syncText() });
     var sync = h('button', { type: 'button', text: '立即同步', onclick: function () {
       if (window.CnmSyncEngine) window.CnmSyncEngine.syncAll();
@@ -335,9 +449,15 @@
   /* ------------------------------------------------------------------ 登录提示（可关闭，关闭后本机不再出现） */
 
   var NUDGES = {
-    home: { kind: 'home', text: '登录后，孩子档案、诊断记录和错题本会同步到云端，换手机或电脑也不丢。登录可选，不登录一切照旧。' },
-    diagnose: { kind: 'card', text: '登录后，诊断记录和错题本换设备也能看。' },
-    wrongbook: { kind: 'card', text: '登录后，错题本和诊断记录换设备也能看。' }
+    home: { kind: 'home', text: LOCAL_MODE
+      ? '注册一个本机账号（邮箱+密码），档案、诊断记录和错题本就都记在这台设备上。不登录一切照旧；云同步（换设备接着用）稍后上线。'
+      : '登录后，孩子档案、诊断记录和错题本会同步到云端，换手机或电脑也不丢。登录可选，不登录一切照旧。' },
+    diagnose: { kind: 'card', text: LOCAL_MODE
+      ? '诊断记录和错题本保存在这台设备上，随时回看。'
+      : '登录后，诊断记录和错题本换设备也能看。' },
+    wrongbook: { kind: 'card', text: LOCAL_MODE
+      ? '错题本保存在这台设备上，随时回看、打印重练。'
+      : '登录后，错题本和诊断记录换设备也能看。' }
   };
   function nudgeKey(name) { return 'cnmNudge.' + name; }
 
@@ -397,7 +517,8 @@
 
   window.CnmAccount = {
     isLoggedIn: isLoggedIn, email: email, api: api, requestCode: requestCode, verify: verify,
-    logout: logout, expire: expire, open: openDialog, fillNudges: fillNudges
+    logout: logout, expire: expire, open: openDialog, fillNudges: fillNudges,
+    authMode: authMode, localRegister: localRegister, localLogin: localLogin
   };
 
   function start() { mount(); watchSlots(); }
