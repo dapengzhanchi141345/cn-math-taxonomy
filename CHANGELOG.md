@@ -8,6 +8,7 @@
 - `assets/edition.js`：`load()` 支持 stage='middle'（仅 qingdao）；新增 `loadMerged()`（小学 + 初中合并成一张落点表）与 `scopeGrade()`（一～九年级解析）；`gradeTargets` 扩到七～九年级（沪教版七～九年级给空池 +「册次暂未收录」说明，六年级预备年级文案不变）；`NUM` 扩到九；导出 `QD_BEYOND_NOTE`。`diagnose/app.js`、`explore/app.js` 改用 `loadMerged`；诊断页「按年级进入」选青岛版时初中年级（七～九）现在能出目标池，高中年级显示「高中册次暂未收录」。
 - sw.js DATA 预缓存加 `data/editions/qingdao-math-middle.json`，版本 v49 → v50（`tests/test_questions_split.js`、`tests/test_english_slowread.js` 的硬断言已同步）。
 - `tests/test_qingdao_mapping.js` 增初中段（文件结构、315 全覆盖、sw 预缓存、mappingPath 一致）。
+- **深度复核（13 轮）**：规则审计 5 轮（单元分布 / 人教章节一致性 / 56 条跨年级逐条对规则 / 关键词冲突 / 教材全文 pdftotext 交叉验证）+ 6 组并行内容校对（逐条对照青岛版教材全文与目录）+ 自动应用（scripts/apply_audit.py，带目录白名单校验）+ 线上回归。修正 9 条单元级错位（如「函数的图象」→八下十 一次函数 10.1、「圆的基本概念/点与圆的位置关系」→七下十三 13.3「圆」（青岛版在七下就正式讲圆，九上再深入）、「频数直方图/频率」→九下六 事件的概率 6.2/6.3、「用坐标表示平移」→八下十一 11.1）、18 条节名补准；20 条 flag 为「人教专属栏目在青岛版无对应专题」（综合与实践课题、四分位数/箱线图、进位制等），维持就近落点不再硬改，已在映射 source 字段留痕。新分布：七上 76 / 七下 53 / 八上 49 / 八下 59 / 九上 37 / 九下 41。
 
 ## 2026-11-23（每周学习周报，Worker，尚未部署）
 
