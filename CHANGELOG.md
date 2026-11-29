@@ -1,5 +1,14 @@
 # 变更日志
 
+## 2026-11-29（青岛版初中数学映射，六三制；仅本镜像变更）
+
+- 新增 `data/editions/qingdao-math-middle.json`（stage=middle，draft）：青岛版（青岛出版社）初中数学六三制 315 个知识点落点，七上～九下共 6 册 42 个单元（第 1–8 章跨册连续编号：七上 1–7 章、七下 8–14 章、八上 1–5 章、八下 6–11 章、九上 1–4 章、九下 5–8 章）。目录依据为教材 PDF（ChinaTextbook 仓库：TapXWorld/ChinaTextbook 初中/数学/青岛版-青岛出版社，青岛出版社 2012–2014 年版 2021 年重印）。条目按青岛版教学顺序书写。
+- 青岛版与人教册次错位较大，落点按内容归位（示例）：整式的乘除 / 乘法公式 / 因式分解在**七下**；一元一次不等式、一次函数在**八下**；分式、数据分析在**八上**；二次根式在**八下**；相似、解直角三角形在**九上**；概率在**九下**。
+- 生成器 `scripts/qd_middle_map.py`（MAPPING 表 + 自检）+ `scripts/gen_qingdao_middle.py`（按教学顺序导出 JSON，可重复运行）。
+- `assets/edition.js`：`load()` 支持 stage='middle'（仅 qingdao）；新增 `loadMerged()`（小学 + 初中合并成一张落点表）与 `scopeGrade()`（一～九年级解析）；`gradeTargets` 扩到七～九年级（沪教版七～九年级给空池 +「册次暂未收录」说明，六年级预备年级文案不变）；`NUM` 扩到九；导出 `QD_BEYOND_NOTE`。`diagnose/app.js`、`explore/app.js` 改用 `loadMerged`；诊断页「按年级进入」选青岛版时初中年级（七～九）现在能出目标池，高中年级显示「高中册次暂未收录」。
+- sw.js DATA 预缓存加 `data/editions/qingdao-math-middle.json`，版本 v49 → v50（`tests/test_questions_split.js`、`tests/test_english_slowread.js` 的硬断言已同步）。
+- `tests/test_qingdao_mapping.js` 增初中段（文件结构、315 全覆盖、sw 预缓存、mappingPath 一致）。
+
 ## 2026-11-23（每周学习周报，Worker，尚未部署）
 
 - 新增 `api/digest.js`：每周一 00:00 UTC（北京 08:00）cron 触发 `sendWeeklyDigests`，给 `mail_consent = 1` 且未退订的用户发一封服务邮件。内容只来自用户自己同步的数据：第一个孩子的名字、本周新增错题（`ts` 在近 7 天）、待复测数（`api/lib.js` 的 `computeDue`，与前端 `isDue` 同规则，老条目按 `ts` + 1 天）、已毕业总数、本周诊断次数（诊断记录的 `savedAt`）、进行中的期末补漏计划（计划日期 7 天内）。四项全 0 且没有进行中的计划就不发。主题「知识图谱周报：{孩子名}有 N 道错题待复测」，N 为 0 时「知识图谱周报：本周学习小结」；正文 HTML + 纯文本，一个「去错题本复测」按钮，页脚是服务邮件说明和退订链接，不提付费产品。
