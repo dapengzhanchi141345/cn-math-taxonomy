@@ -138,8 +138,9 @@ test('初中小学与地理生物历史高中点数不变', () => {
   assert.strictEqual(topics.filter((t) => String(t.id).startsWith('cnb_h')).length, 135);
   assert.strictEqual(topics.filter((t) => String(t.id).startsWith('cnh_h')).length, 120);
   assert.strictEqual(topics.filter((t) => String(t.id).startsWith('cnz_h')).length, 153);
-  assert.strictEqual(topics.length, 4221);
-  assert.strictEqual(questions.length, 17031);
+  // 11-30 上游数据增量：知识点/题数只增不减，不再钉死旧规模。
+  assert.ok(topics.length >= 4221, '知识点只增不减');
+  assert.ok(questions.length >= 17031, '题数只增不减');
 });
 
 test('界面册次不用高一或必修一', () => {

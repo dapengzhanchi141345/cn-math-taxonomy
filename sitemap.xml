@@ -18,6 +18,8 @@
   <url><loc>https://math.pansgo.com/kp/english</loc><priority>0.9</priority></url>
   <url><loc>https://math.pansgo.com/kp/physics</loc><priority>0.9</priority></url>
   <url><loc>https://math.pansgo.com/kp/politics</loc><priority>0.9</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p015</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p022</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p001</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p002</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p003</loc><priority>0.8</priority></url>
@@ -32,14 +34,12 @@
   <url><loc>https://math.pansgo.com/kp/cnm_p012</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p013</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p014</loc><priority>0.8</priority></url>
-  <url><loc>https://math.pansgo.com/kp/cnm_p015</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p016</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p017</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p018</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p019</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p020</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p021</loc><priority>0.8</priority></url>
-  <url><loc>https://math.pansgo.com/kp/cnm_p022</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p023</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p024</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p025</loc><priority>0.8</priority></url>
@@ -86,7 +86,6 @@
   <url><loc>https://math.pansgo.com/kp/cnm_p071</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p072</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p220</loc><priority>0.8</priority></url>
-  <url><loc>https://math.pansgo.com/kp/cnm_p060</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p221</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p222</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p223</loc><priority>0.8</priority></url>
@@ -287,6 +286,7 @@
   <url><loc>https://math.pansgo.com/kp/cnm_p270</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p271</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p272</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p060</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p273</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p274</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p275</loc><priority>0.8</priority></url>
@@ -300,6 +300,19 @@
   <url><loc>https://math.pansgo.com/kp/cnm_p283</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p284</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p285</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p286</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p287</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p288</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p289</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p290</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p291</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p297</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p292</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p296</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p293</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p298</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p294</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cnm_p295</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p199</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p200</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_001</loc><priority>0.8</priority></url>

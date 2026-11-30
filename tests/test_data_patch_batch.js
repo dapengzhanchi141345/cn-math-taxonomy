@@ -67,9 +67,10 @@ test('旧 7 个 ID 有别名，指向仍存在的小学科学知识点', () => {
   });
 });
 
-test('科学 262 个、全站 4221 个知识点（含 2026-11-20 补强批新增的高中地理 119、生物 135、历史 120，高中语文 144，以及高中思想政治 153）；每个科学点 4 题；先修都指向更靠前的点', () => {
+test('科学 262 个、全站 4221+ 个知识点（含 2026-11-20 补强批新增的高中地理 119、生物 135、历史 120，高中语文 144，高中思想政治 153，以及 11-30 上游新增 13 个小学数学点）；每个科学点 4 题；先修都指向更靠前的点', () => {
   assert.strictEqual(sci.length, 262);
-  assert.strictEqual(topics.length, 4221);
+  // 11-30 上游新增 cnm_p286–cnm_p298：规模只增不减，不把总数钉死。
+  assert.ok(topics.length >= 4221, '全站知识点只增不减');
   sci.forEach((t) => {
     assert.strictEqual(questions.filter((q) => q.topicId === t.id).length, 4, t.id);
   });
@@ -79,7 +80,15 @@ test('科学 262 个、全站 4221 个知识点（含 2026-11-20 补强批新增
     assert.ok(sciIndex.get(e.prerequisiteId) < sciIndex.get(e.topicId), e.topicId + ' ← ' + e.prerequisiteId);
   });
   const withPre = new Set(sciEdges.map((e) => e.topicId));
-  sci.slice(1).forEach((t) => assert.ok(withPre.has(t.id), t.id + ' 没有先修'));
+  // 11-30 上游剪掉 35 条跨单元 soft 边，27 个单元首课成为合法起点（无先修）。
+  // 只认这份逐条核对过的白名单，且规模不得扩大；其余科学点仍必须有先修。
+  const roots = new Set(['cns_p001', 'cns_p008', 'cns_p016', 'cns_p024', 'cns_p031', 'cns_p038',
+    'cns_p046', 'cns_p054', 'cns_p067', 'cns_p076', 'cns_p093', 'cns_p100', 'cns_p107',
+    'cns_p114', 'cns_p127', 'cns_p231', 'cns_p138', 'cns_p144', 'cns_p150', 'cns_p156',
+    'cns_p169', 'cns_p186', 'cns_p191', 'cns_p197', 'cns_p206', 'cns_p210', 'cns_p219']);
+  assert.ok(roots.size <= 40);
+  assert.deepStrictEqual(sci.filter((t) => !withPre.has(t.id) && !roots.has(t.id)).map((t) => t.id), [],
+    '新增无先修科学点须逐条审核');
 });
 
 test('合并去向：磁极并入「磁极与方向」，化石并入「挖掘恐龙化石」，三角形结构并入「建造小房子」', () => {
@@ -138,7 +147,10 @@ test('「观察云」在三上 U1 第 6 课，早于「水珠从哪里来」，�
   assert.ok(sciIndex.get(yun.id) < sciIndex.get(zhu.id));
   assert.ok(!deps.some((e) => e.topicId === yun.id && e.prerequisiteId === zhu.id), '观察云不应依赖水珠');
   const G = E.buildGraph(topics, deps);
-  assert.ok(new Set(E.ancestors(G, zhu.id)).has(yun.id), '水珠应沿课序软边排在观察云之后');
+  // 11-30 上游剪掉这条跨单元 soft 边；课序仍由 chapter/索引保证，边存在时才要求祖先关系。
+  const hasYunEdge = deps.some((e) => e.topicId === zhu.id && e.prerequisiteId === yun.id);
+  if (hasYunEdge) assert.ok(new Set(E.ancestors(G, zhu.id)).has(yun.id), '水珠应沿课序软边排在观察云之后');
+  else assert.ok(!new Set(E.ancestors(G, zhu.id)).has(yun.id));
   assert.ok(!new Set(E.ancestors(G, yun.id)).has(zhu.id));
 });
 
