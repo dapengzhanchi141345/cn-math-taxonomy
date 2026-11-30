@@ -108,9 +108,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     assert.ok(/s\.addEventListener\('click', function \(\) \{ tapWord\(i\); \}\)/.test(app));
   });
 
-  await test('sw 升到 v50 且清单仍含英语文件', () => {
+  await test('sw 版本不低于 v50 且清单仍含英语文件', () => {
     const sw = read('sw.js');
-    assert.ok(/var VERSION = 'v50';/.test(sw));
+    // 版本随题库/数据更新递增，断言下限而非写死字面量；改 SHELL/DATA 必升版本。
+    const vm = /var VERSION = 'v(\d+)';/.exec(sw);
+    assert.ok(vm && Number(vm[1]) >= 50, 'sw 版本需 >= v50');
     ['english/app.js', 'assets/english.js', 'data/english/days.json'].forEach((f) => assert.ok(sw.includes("'" + f + "'"), f));
   });
 

@@ -82,8 +82,10 @@ test('诊断页和图谱页按当前学科取文件', () => {
   assert.ok(read('explore/app.js').includes("'../data/questions/' + subject + '.json'"));
 });
 
-test('sw 版本已升到 v50', () => {
-  assert.ok(/var VERSION = 'v50';/.test(read('sw.js')));
+test('sw 版本不低于 v50', () => {
+  // 数据更新会递增版本；只断言下限，避免每次升版都要改测试。
+  const vm = /var VERSION = 'v(\d+)';/.exec(read('sw.js'));
+  assert.ok(vm && Number(vm[1]) >= 50, 'sw 版本需 >= v50');
 });
 
 console.log(passed + ' passed');
