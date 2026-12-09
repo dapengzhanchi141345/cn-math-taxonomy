@@ -1060,6 +1060,9 @@ test('题库：带 figure 的题是可解析的内联 SVG，不引用外网；�
     blobs.forEach((pair) => {
       const svg = pair[1];
       assert.strictEqual(typeof svg, 'string', q.id + pair[0]);
+      // 12-09 上游新惯例：figure 可为白名单栅格引用 /assets/fig/<名>.webp（与 scripts/check_figures.py
+      // is_raster_figure 的 _RASTER_RE 一致；当前 8 道数学题为此形式）；其余仍须为带 viewBox 的内联 SVG。
+      if (/^\/assets\/fig\/[A-Za-z0-9_-]+\.webp$/.test(svg)) return;
       assert.ok(svg.indexOf('<svg') === 0 && svg.indexOf('viewBox=') > 0, q.id + ' ' + pair[0] + ' 不是带 viewBox 的 svg');
       assert.ok(!/<\s*script|foreignObject|<\s*image\b/i.test(svg), q.id + ' 图含不允许的标签');
       const probe = svg.replace('xmlns="http://www.w3.org/2000/svg"', '');
@@ -1072,7 +1075,8 @@ test('题库：带 figure 的题是可解析的内联 SVG，不引用外网；�
 
 test('题库：初中生物有内联结构示意图', () => {
   const bio = questions.filter((q) => String(q.topicId || '').startsWith('cnb_') && q.figure);
-  assert.ok(bio.length >= 35 && bio.length <= 50, '生物配图题数 ' + bio.length);
+  // 12-09 上游扩充配图（实际 81）：只增不减，原 35..50 上限取消，保留下限防回退
+  assert.ok(bio.length >= 35, '生物配图题数 ' + bio.length);
   ['cnb_j003_q1', 'cnb_j004_q1', 'cnb_j050_q3'].forEach((id) => {
     const q = questions.find((item) => item.id === id);
     assert.ok(q && q.figure && q.figure.indexOf('currentColor') > 0, id);
@@ -1082,7 +1086,8 @@ test('题库：初中生物有内联结构示意图', () => {
 
 test('题库：初中地理有内联示意图', () => {
   const geo = questions.filter((q) => String(q.topicId || '').startsWith('cng_') && q.figure);
-  assert.ok(geo.length >= 35 && geo.length <= 50, '地理配图题数 ' + geo.length);
+  // 12-09 上游扩充配图（实际 57）：只增不减，原 35..50 上限取消，保留下限防回退
+  assert.ok(geo.length >= 35, '地理配图题数 ' + geo.length);
   ['cng_j001_q3', 'cng_j005_q3', 'cng_j034_q1'].forEach((id) => {
     const q = questions.find((item) => item.id === id);
     assert.ok(q && q.figure && q.figure.indexOf('currentColor') > 0, id);

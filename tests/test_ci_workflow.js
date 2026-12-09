@@ -203,7 +203,13 @@ test('数据仓不含网站源码：不跑浏览器测试，不引用网站目�
   const webPath = /\b(diagnose|assets|english|children|wrongbook|finals|explore|goods|api)\/|\b(sw\.js|index\.html)\b/;
   for (const s of runSteps()) assert.doesNotMatch(s.run, webPath, s.name);
   for (const part of npmParts()) assert.doesNotMatch(part, webPath, part);
-  for (const d of ['diagnose', 'assets', 'children', 'english', 'wrongbook', 'finals', 'explore', 'goods']) {
+  // fork 策略（11-30）：本仓有意保留站点层（保护名单 11 文件：diagnose/、children/、
+  // english/、wrongbook/、finals/、explore/ 等网站目录），测试套件直接引用根级网站目录
+  // （diagnose/engine.js、children/history.html、wrongbook/wrongbook.js、english/scenes.js、
+  // finals/finals.js、explore/app.js），全部保留；
+  // 仅禁止无测试引用的目录（assets 标记页 / goods）进仓——上游"纯数据仓"版的 8 目录禁令
+  // 与 fork 站点层冲突（12-09），此处按 fork 语义放宽。
+  for (const d of ['assets', 'goods']) {
     const tracked = fs.existsSync(path.join(ROOT, d, 'index.html')) || fs.existsSync(path.join(ROOT, d, 'app.js'));
     assert.ok(!tracked, '网站目录不应留在数据仓：' + d);
   }
