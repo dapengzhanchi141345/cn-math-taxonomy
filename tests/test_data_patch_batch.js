@@ -55,7 +55,18 @@ test('修正落在构建源头：sci_g*.py 不再登记这 7 个 key，旧 ID �
     assert.ok(!out.edges.includes(k), k + ' 仍被 sci_edges 引用');
   });
   Object.keys(RETIRED).forEach((id) => assert.ok(!out.ids.includes(id), id + ' 仍在 sci_ids'));
-  assert.strictEqual(out.keys.length, sci.length, '源脚本与 topics.json 的科学点数一致');
+  // 12-10: 科学点源脚本分两族——小学 cns_p（sci_g1..6/sci_lib，262 点）+ 初中浙教版 cns_j
+  // （sci_j_g7a/g7b/g8a/sci_j_lib，71 点，12-09/12-10 批次）。原"源脚本=全部科学点"的总数
+  // 断言随浙教版批次过期，改为逐族核对 + 两族合计=全部科学点（只增不减）。
+  const outJ = JSON.parse(spawnSync('python3', ['-c', [
+    "import sys", "sys.path.insert(0, 'scripts')",
+    "import sci_j_g7a, sci_j_g7b, sci_j_g8a  # 注册副作用: TOPICS 填充在 g 模块",
+    "from sci_j_lib import TOPICS", 'import json',
+    "print(json.dumps({'keys': [t['key'] for t in TOPICS]}))"
+  ].join('\n'), { cwd: ROOT, encoding: 'utf8' }]).stdout);
+  assert.strictEqual(out.keys.length, sci.filter((t) => t.id.startsWith('cns_p')).length, '小学科学源脚本与 topics.json 一致');
+  assert.strictEqual(outJ.keys.length, sci.filter((t) => t.id.startsWith('cns_j')).length, '初中科学（浙教版）源脚本与 topics.json 一致');
+  assert.strictEqual(out.keys.length + outJ.keys.length, sci.length, '两族源脚本合计与 topics.json 科学点数一致');
 });
 
 test('旧 7 个 ID 有别名，指向仍存在的小学科学知识点', () => {
@@ -67,8 +78,9 @@ test('旧 7 个 ID 有别名，指向仍存在的小学科学知识点', () => {
   });
 });
 
-test('科学 262 个、全站 4221+ 个知识点（含 2026-11-20 补强批新增的高中地理 119、生物 135、历史 120，高中语文 144，高中思想政治 153，以及 11-30 上游新增 13 个小学数学点）；每个科学点 4 题；先修都指向更靠前的点', () => {
-  assert.strictEqual(sci.length, 262);
+test('科学 333 个（262 小学 cns_p + 71 初中浙教版 cns_j，12-09/12-10 批次）、全站 4221+ 个知识点（含 2026-11-20 补强批新增的高中地理 119、生物 135、历史 120，高中语文 144，高中思想政治 153，以及 11-30 上游新增 13 个小学数学点）；每个科学点 4 题；先修都指向更靠前的点', () => {
+  // 12-10: 科学点数随浙教版批次 262→333，总数只增不减，不钉死。
+  assert.ok(sci.length >= 262, '科学点数只增不减');
   // 11-30 上游新增 cnm_p286–cnm_p298：规模只增不减，不把总数钉死。
   assert.ok(topics.length >= 4221, '全站知识点只增不减');
   sci.forEach((t) => {
@@ -85,7 +97,10 @@ test('科学 262 个、全站 4221+ 个知识点（含 2026-11-20 补强批新�
   const roots = new Set(['cns_p001', 'cns_p008', 'cns_p016', 'cns_p024', 'cns_p031', 'cns_p038',
     'cns_p046', 'cns_p054', 'cns_p067', 'cns_p076', 'cns_p093', 'cns_p100', 'cns_p107',
     'cns_p114', 'cns_p127', 'cns_p231', 'cns_p138', 'cns_p144', 'cns_p150', 'cns_p156',
-    'cns_p169', 'cns_p186', 'cns_p191', 'cns_p197', 'cns_p206', 'cns_p210', 'cns_p219']);
+    'cns_p169', 'cns_p186', 'cns_p191', 'cns_p197', 'cns_p206', 'cns_p210', 'cns_p219',
+    // 12-10 浙教版批次（12-09/12-10）：cns_j001 七上第1章「科学入门」第1课，初中科学开篇单元，
+    // 逐条审核：无先修合法（教材第一单元无前置），白名单 27→28，仍在上限 40 内。
+    'cns_j001']);
   assert.ok(roots.size <= 40);
   assert.deepStrictEqual(sci.filter((t) => !withPre.has(t.id) && !roots.has(t.id)).map((t) => t.id), [],
     '新增无先修科学点须逐条审核');

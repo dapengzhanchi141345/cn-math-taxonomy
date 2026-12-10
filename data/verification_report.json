@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-09T08:59:17",
+  "generated_at": "2026-12-10T08:27:14",
   "source": "data/questions.json",
-  "total_questions": 17104,
+  "total_questions": 17388,
   "by_type": {
-    "numeric": 2989,
-    "choice": 14086,
+    "numeric": 3011,
+    "choice": 14346,
     "self": 6,
-    "short": 23
+    "short": 25
   },
   "format_errors": [],
-  "auto_verified": 16576,
+  "auto_verified": 16858,
   "mismatch": 0,
-  "unverifiable": 528,
+  "unverifiable": 530,
   "unverifiable_by_type": {
     "choice": 499,
     "self": 6,
-    "short": 23
+    "short": 25
   },
-  "numeric_choice_total": 17075,
-  "numeric_choice_auto_verified_share": 0.9708,
+  "numeric_choice_total": 17357,
+  "numeric_choice_auto_verified_share": 0.9713,
   "mismatches": [],
   "unverifiable_ids": [
     "cnm_001_q2",
@@ -548,7 +548,9 @@
     "cnm_p248_q3",
     "cnm_p248_q4",
     "cnm_p249_q4",
-    "cnm_p250_q3"
+    "cnm_p250_q3",
+    "cns_j017_q3",
+    "cns_j039_q2"
   ],
   "second_pass": {
     "method": "独立第二遍复核（盲解）：由 Claude 子任务在看不到 answer / explanation / verify / 原作者推导的情况下重新解题，答案用 scripts/second_pass.py compare 与题库逐题比对，不一致的由我用 Python 精确计算裁决；解题者的工具调用记录已核对，只读过自己的 blind 文件。",

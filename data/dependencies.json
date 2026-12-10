@@ -29352,6 +29352,990 @@
     "reason": "评估改进塔台模型要先测试过。"
   },
   {
+    "topicId": "cns_j002",
+    "prerequisiteId": "cns_j001",
+    "strength": "soft",
+    "reason": "先认识科学是怎样研究自然的，再学习科学研究中最基本的测量。"
+  },
+  {
+    "topicId": "cns_j002",
+    "prerequisiteId": "cns_p048",
+    "strength": "hard",
+    "reason": "小学已会用尺子测量并读数、写出单位，这是学习刻度尺的分度值、估读和量筒读数的基础。"
+  },
+  {
+    "topicId": "cns_j003",
+    "prerequisiteId": "cns_j002",
+    "strength": "soft",
+    "reason": "长度、体积的测量先学，再学温度的测量，都是读数与记录的基本训练。"
+  },
+  {
+    "topicId": "cns_j003",
+    "prerequisiteId": "cns_p062",
+    "strength": "hard",
+    "reason": "小学已认识气温计的结构和刻度并会读数，这是学习温度计的原理与规范使用的基础。"
+  },
+  {
+    "topicId": "cns_j004",
+    "prerequisiteId": "cns_j002",
+    "strength": "hard",
+    "reason": "探究要靠测量取得数据，先要会测长度和体积。"
+  },
+  {
+    "topicId": "cns_j004",
+    "prerequisiteId": "cns_j003",
+    "strength": "soft",
+    "reason": "探究中常需要测量温度的变化，先学会温度的测量。"
+  },
+  {
+    "topicId": "cns_j004",
+    "prerequisiteId": "cns_p163",
+    "strength": "soft",
+    "reason": "小学已做过比较种子发芽条件的对比实验，对控制变量有初步经验。"
+  },
+  {
+    "topicId": "cns_j005",
+    "prerequisiteId": "cns_j004",
+    "strength": "soft",
+    "reason": "观察工具的使用属于科学方法，先学探究，再学用显微镜观察细胞。"
+  },
+  {
+    "topicId": "cns_j005",
+    "prerequisiteId": "cns_p140",
+    "strength": "hard",
+    "reason": "小学已认识光学显微镜的结构并学过规范使用，这是学习放大倍数和装片观察的基础。"
+  },
+  {
+    "topicId": "cns_j006",
+    "prerequisiteId": "cns_j005",
+    "strength": "hard",
+    "reason": "细胞很小，要靠显微镜观察，才能认识它的结构。"
+  },
+  {
+    "topicId": "cns_j006",
+    "prerequisiteId": "cns_p141",
+    "strength": "hard",
+    "reason": "小学已用显微镜观察过洋葱表皮等细胞，知道生物体由细胞构成，这是学习细胞结构与功能的基础。"
+  },
+  {
+    "topicId": "cns_j007",
+    "prerequisiteId": "cns_j006",
+    "strength": "soft",
+    "reason": "植物体由细胞构成，先认识细胞，再认识各类植物的结构特点。"
+  },
+  {
+    "topicId": "cns_j007",
+    "prerequisiteId": "cns_p211",
+    "strength": "hard",
+    "reason": "小学已会按特征给植物分类、知道植物有开花与不开花之分，这是学习植物类群的基础。"
+  },
+  {
+    "topicId": "cns_j008",
+    "prerequisiteId": "cns_j006",
+    "strength": "soft",
+    "reason": "动物体由细胞构成，先认识细胞，再认识各类动物的结构特点。"
+  },
+  {
+    "topicId": "cns_j008",
+    "prerequisiteId": "cns_p212",
+    "strength": "hard",
+    "reason": "小学已会按有无脊椎等特征给动物分类，这是学习无脊椎动物的基础。"
+  },
+  {
+    "topicId": "cns_j009",
+    "prerequisiteId": "cns_j008",
+    "strength": "soft",
+    "reason": "先认识没有脊柱的无脊椎动物，再认识有脊柱的脊椎动物，对比起来更清楚。"
+  },
+  {
+    "topicId": "cns_j009",
+    "prerequisiteId": "cns_p212",
+    "strength": "hard",
+    "reason": "小学已会按有无脊椎等特征给动物分类，这是学习脊椎动物各类群的基础。"
+  },
+  {
+    "topicId": "cns_j010",
+    "prerequisiteId": "cns_j007",
+    "strength": "hard",
+    "reason": "给生物分类要依据具体类群的特征，先认识各类植物的特点。"
+  },
+  {
+    "topicId": "cns_j010",
+    "prerequisiteId": "cns_j008",
+    "strength": "hard",
+    "reason": "给生物分类要依据具体类群的特征，先认识无脊椎动物的特点。"
+  },
+  {
+    "topicId": "cns_j010",
+    "prerequisiteId": "cns_j009",
+    "strength": "hard",
+    "reason": "给生物分类要依据具体类群的特征，先认识脊椎动物的特点。"
+  },
+  {
+    "topicId": "cns_j011",
+    "prerequisiteId": "cns_j010",
+    "strength": "hard",
+    "reason": "理解物种多样性要先知道生物如何按特征分类、分成哪些类群。"
+  },
+  {
+    "topicId": "cns_j011",
+    "prerequisiteId": "cns_p254",
+    "strength": "soft",
+    "reason": "小学已知道要保护多种多样的生物、防止物种灭绝，这是理解生物多样性及其保护的基础。"
+  },
+  {
+    "topicId": "cns_j012",
+    "prerequisiteId": "cns_p093",
+    "strength": "hard",
+    "reason": "小学已知道地球是一个球体，这是进一步认识地球的形状、大小和经纬度的基础。"
+  },
+  {
+    "topicId": "cns_j013",
+    "prerequisiteId": "cns_j012",
+    "strength": "hard",
+    "reason": "认识太阳系，先要知道地球是太阳系中的一颗行星以及它的形状和大小。"
+  },
+  {
+    "topicId": "cns_j013",
+    "prerequisiteId": "cns_p215",
+    "strength": "hard",
+    "reason": "小学已认识太阳系大家庭，这是学习太阳系组成与结构的基础。"
+  },
+  {
+    "topicId": "cns_j013",
+    "prerequisiteId": "cns_p255",
+    "strength": "hard",
+    "reason": "小学已认识八颗行星，这是学习太阳系结构和行星顺序的基础。"
+  },
+  {
+    "topicId": "cns_j014",
+    "prerequisiteId": "cns_j013",
+    "strength": "hard",
+    "reason": "探索宇宙要先知道太阳系的组成与结构，才知道探测的对象和目标。"
+  },
+  {
+    "topicId": "cns_j014",
+    "prerequisiteId": "cns_p257",
+    "strength": "hard",
+    "reason": "小学已学过探索宇宙的方式和成果，这是进一步了解人类认识宇宙历程的基础。"
+  },
+  {
+    "topicId": "cns_j015",
+    "prerequisiteId": "cns_j002",
+    "strength": "hard",
+    "reason": "速度是路程与时间的比，要先会测量长度（路程）。"
+  },
+  {
+    "topicId": "cns_j015",
+    "prerequisiteId": "cns_p076",
+    "strength": "hard",
+    "reason": "小学已会用方向和距离描述物体的位置，这是用参照物描述运动的基础。"
+  },
+  {
+    "topicId": "cns_j015",
+    "prerequisiteId": "cns_p262",
+    "strength": "hard",
+    "reason": "小学已会用相同时间比较运动的快慢，这是学习速度的基础。"
+  },
+  {
+    "topicId": "cns_j016",
+    "prerequisiteId": "cns_j012",
+    "strength": "hard",
+    "reason": "地球绕地轴自转、绕太阳公转，要先认识地球的形状、经线和纬线。"
+  },
+  {
+    "topicId": "cns_j016",
+    "prerequisiteId": "cns_j015",
+    "strength": "soft",
+    "reason": "地球的转动也是机械运动，先学会用参照物描述运动。"
+  },
+  {
+    "topicId": "cns_j016",
+    "prerequisiteId": "cns_p198",
+    "strength": "hard",
+    "reason": "小学已用地球自转解释昼夜交替，这是学习地球自转的基础。"
+  },
+  {
+    "topicId": "cns_j016",
+    "prerequisiteId": "cns_p201",
+    "strength": "hard",
+    "reason": "小学已学过地球的公转，这是学习公转和四季成因的基础。"
+  },
+  {
+    "topicId": "cns_j017",
+    "prerequisiteId": "cns_j016",
+    "strength": "hard",
+    "reason": "日地月的相对运动建立在地球自转和公转的基础上。"
+  },
+  {
+    "topicId": "cns_j017",
+    "prerequisiteId": "cns_p216",
+    "strength": "hard",
+    "reason": "小学已学过日食，这是进一步解释日食、月食成因的基础。"
+  },
+  {
+    "topicId": "cns_j018",
+    "prerequisiteId": "cns_j012",
+    "strength": "soft",
+    "reason": "板块是地球表层的分块，先认识地球的形状和大小。"
+  },
+  {
+    "topicId": "cns_j018",
+    "prerequisiteId": "cns_p156",
+    "strength": "soft",
+    "reason": "小学已认识平原、高原、山地等地球表面的地形，这是理解板块运动塑造地表的基础。"
+  },
+  {
+    "topicId": "cns_j019",
+    "prerequisiteId": "cns_j018",
+    "strength": "hard",
+    "reason": "火山和地震多集中在板块交界地带，先理解板块的运动。"
+  },
+  {
+    "topicId": "cns_j019",
+    "prerequisiteId": "cns_p157",
+    "strength": "hard",
+    "reason": "小学已知道火山喷发由地球内部的力量造成并会改变地表，这是学习火山成因的基础。"
+  },
+  {
+    "topicId": "cns_j019",
+    "prerequisiteId": "cns_p158",
+    "strength": "hard",
+    "reason": "小学已知道地震会改变地表并学过避险方法，这是学习地震成因和防灾的基础。"
+  },
+  {
+    "topicId": "cns_j020",
+    "prerequisiteId": "cns_p149",
+    "strength": "hard",
+    "reason": "小学已学过社会发展与工具和技术的关系，这是认识技术与工程的基础。"
+  },
+  {
+    "topicId": "cns_j020",
+    "prerequisiteId": "cns_p207",
+    "strength": "hard",
+    "reason": "小学已初步认识工程，这是进一步认识技术与工程特点的基础。"
+  },
+  {
+    "topicId": "cns_j021",
+    "prerequisiteId": "cns_j020",
+    "strength": "hard",
+    "reason": "像工程师那样实践，先要认识技术与工程是什么。"
+  },
+  {
+    "topicId": "cns_j021",
+    "prerequisiteId": "cns_p252",
+    "strength": "hard",
+    "reason": "小学已学过评估并改进塔台模型，这是学习检验与迭代改进的基础。"
+  },
+  {
+    "topicId": "cns_j022",
+    "prerequisiteId": "cns_j006",
+    "strength": "hard",
+    "reason": "组织、器官由细胞分裂、分化而来，先认识细胞的结构和功能，再学习生物体的结构层次。"
+  },
+  {
+    "topicId": "cns_j023",
+    "prerequisiteId": "cns_j022",
+    "strength": "hard",
+    "reason": "生殖系统是人体的系统之一，先认识生物体的结构层次，再学习生殖系统的功能。"
+  },
+  {
+    "topicId": "cns_j023",
+    "prerequisiteId": "cns_p088",
+    "strength": "hard",
+    "reason": "小学已知道动物有卵生、胎生等繁殖方式，这是学习人和动物生殖与发育的基础。"
+  },
+  {
+    "topicId": "cns_j023",
+    "prerequisiteId": "cns_p091",
+    "strength": "soft",
+    "reason": "小学已认识昆虫的完全变态和不完全变态，这是学习昆虫发育过程的基础。"
+  },
+  {
+    "topicId": "cns_j023",
+    "prerequisiteId": "cns_p186",
+    "strength": "soft",
+    "reason": "小学已知道青春期身体的变化，这是进一步学习青春期生理变化的基础。"
+  },
+  {
+    "topicId": "cns_j023",
+    "prerequisiteId": "cns_j009",
+    "strength": "soft",
+    "reason": "两栖动物、鸟的生殖发育建立在认识脊椎动物各类群特征的基础上。"
+  },
+  {
+    "topicId": "cns_j024",
+    "prerequisiteId": "cns_j022",
+    "strength": "hard",
+    "reason": "花、果实、种子都是植物的器官，先认识生物体的结构层次。"
+  },
+  {
+    "topicId": "cns_j024",
+    "prerequisiteId": "cns_j007",
+    "strength": "soft",
+    "reason": "被子植物才有真正的花和果实，先认识种子植物的类群。"
+  },
+  {
+    "topicId": "cns_j024",
+    "prerequisiteId": "cns_p124",
+    "strength": "hard",
+    "reason": "小学已知道子房发育成果实、胚珠发育成种子，这是学习果实和种子形成的基础。"
+  },
+  {
+    "topicId": "cns_j025",
+    "prerequisiteId": "cns_j022",
+    "strength": "hard",
+    "reason": "无性生殖利用根、茎、叶等营养器官，先认识生物体的结构层次。"
+  },
+  {
+    "topicId": "cns_j025",
+    "prerequisiteId": "cns_j024",
+    "strength": "soft",
+    "reason": "与有性生殖对比着学，才能说清两种生殖方式的区别。"
+  },
+  {
+    "topicId": "cns_j026",
+    "prerequisiteId": "cns_j006",
+    "strength": "hard",
+    "reason": "细菌和真菌的结构要与动植物细胞对照着学，先认识细胞的基本结构。"
+  },
+  {
+    "topicId": "cns_j026",
+    "prerequisiteId": "cns_p143",
+    "strength": "hard",
+    "reason": "小学已知道细菌、真菌等微生物有的有益、有的有害，这是学习它们的结构、繁殖与应用的基础。"
+  },
+  {
+    "topicId": "cns_j027",
+    "prerequisiteId": "cns_j006",
+    "strength": "hard",
+    "reason": "病毒的特点是没有细胞结构，要对照细胞的结构才能理解。"
+  },
+  {
+    "topicId": "cns_j027",
+    "prerequisiteId": "cns_j026",
+    "strength": "soft",
+    "reason": "与细菌、真菌的结构和繁殖对比着学，才能说清病毒的不同。"
+  },
+  {
+    "topicId": "cns_j028",
+    "prerequisiteId": "cns_p022",
+    "strength": "soft",
+    "reason": "小学已观察盐、糖在水中消失的现象，这是想象物质由微小粒子构成的基础。"
+  },
+  {
+    "topicId": "cns_j029",
+    "prerequisiteId": "cns_j028",
+    "strength": "hard",
+    "reason": "分子模型建立在物质由微小粒子构成、粒子在运动的基础上。"
+  },
+  {
+    "topicId": "cns_j030",
+    "prerequisiteId": "cns_j029",
+    "strength": "hard",
+    "reason": "分子由原子构成，先建立分子模型，再把分子分成原子认识原子的结构。"
+  },
+  {
+    "topicId": "cns_j031",
+    "prerequisiteId": "cns_j030",
+    "strength": "hard",
+    "reason": "元素按原子的质子数划分，先认识原子的构成。"
+  },
+  {
+    "topicId": "cns_j032",
+    "prerequisiteId": "cns_j031",
+    "strength": "hard",
+    "reason": "化学式用元素符号书写，先认识元素和元素符号。"
+  },
+  {
+    "topicId": "cns_j033",
+    "prerequisiteId": "cns_j002",
+    "strength": "hard",
+    "reason": "密度的测量要先测体积，会用刻度尺和量筒测量长度、体积。"
+  },
+  {
+    "topicId": "cns_j033",
+    "prerequisiteId": "cns_p018",
+    "strength": "hard",
+    "reason": "小学已会比较物体的轻重，这是认识质量的基础。"
+  },
+  {
+    "topicId": "cns_j033",
+    "prerequisiteId": "cns_p103",
+    "strength": "soft",
+    "reason": "小学已用天平比较气球充气前后的质量，知道空气有质量。"
+  },
+  {
+    "topicId": "cns_j034",
+    "prerequisiteId": "cns_j003",
+    "strength": "hard",
+    "reason": "熔化图像是温度随时间的变化，要先会测量和读取温度。"
+  },
+  {
+    "topicId": "cns_j034",
+    "prerequisiteId": "cns_j029",
+    "strength": "soft",
+    "reason": "可以用粒子模型解释三态变化，先建立分子模型。"
+  },
+  {
+    "topicId": "cns_j034",
+    "prerequisiteId": "cns_p072",
+    "strength": "hard",
+    "reason": "小学已观察冰吸热熔化成水，这是学习熔化的基础。"
+  },
+  {
+    "topicId": "cns_j035",
+    "prerequisiteId": "cns_j034",
+    "strength": "soft",
+    "reason": "先学熔化和凝固中的吸热放热与图像分析，再学汽化和液化。"
+  },
+  {
+    "topicId": "cns_j035",
+    "prerequisiteId": "cns_j003",
+    "strength": "hard",
+    "reason": "沸腾要观察温度的变化，要会用温度计测量温度。"
+  },
+  {
+    "topicId": "cns_j035",
+    "prerequisiteId": "cns_p068",
+    "strength": "hard",
+    "reason": "小学已知道水蒸气遇冷凝结成小水珠，这是学习液化的基础。"
+  },
+  {
+    "topicId": "cns_j036",
+    "prerequisiteId": "cns_j035",
+    "strength": "hard",
+    "reason": "先学熔化、汽化、液化的吸放热，才能完整判断六种物态变化。"
+  },
+  {
+    "topicId": "cns_j036",
+    "prerequisiteId": "cns_p181",
+    "strength": "soft",
+    "reason": "小学已知道蒸发吸热、凝结放热，这是分辨吸热放热过程的基础。"
+  },
+  {
+    "topicId": "cns_j037",
+    "prerequisiteId": "cns_j029",
+    "strength": "hard",
+    "reason": "物理变化中分子不变、化学变化中分子改变，要先认识分子。"
+  },
+  {
+    "topicId": "cns_j037",
+    "prerequisiteId": "cns_j030",
+    "strength": "soft",
+    "reason": "化学变化的本质是原子重新组合，先认识原子的构成。"
+  },
+  {
+    "topicId": "cns_j037",
+    "prerequisiteId": "cns_j034",
+    "strength": "soft",
+    "reason": "熔化、凝固是典型的物理变化，可作为对比。"
+  },
+  {
+    "topicId": "cns_j037",
+    "prerequisiteId": "cns_p221",
+    "strength": "hard",
+    "reason": "小学已通过变化前后的比较发现新物质，这是区分物理变化和化学变化的基础。"
+  },
+  {
+    "topicId": "cns_j037",
+    "prerequisiteId": "cns_p258",
+    "strength": "soft",
+    "reason": "小学已知道发光发热不一定说明产生了新物质，这是判断化学变化的基础。"
+  },
+  {
+    "topicId": "cns_j038",
+    "prerequisiteId": "cns_p156",
+    "strength": "hard",
+    "reason": "小学已认识平原、高原、山地、丘陵、盆地等地形，这是进一步学习地表形态的基础。"
+  },
+  {
+    "topicId": "cns_j038",
+    "prerequisiteId": "cns_j018",
+    "strength": "soft",
+    "reason": "地表的起伏与板块运动有关，先学板块构造学说。"
+  },
+  {
+    "topicId": "cns_j038",
+    "prerequisiteId": "cns_p161",
+    "strength": "soft",
+    "reason": "小学已知道流水会侵蚀、搬运、沉积并改变地表。"
+  },
+  {
+    "topicId": "cns_j039",
+    "prerequisiteId": "cns_p137",
+    "strength": "hard",
+    "reason": "小学已比较沙质土、黏质土、壤土的颗粒、渗水和保水等特点，这是学习土壤质地的基础。"
+  },
+  {
+    "topicId": "cns_j040",
+    "prerequisiteId": "cns_j039",
+    "strength": "hard",
+    "reason": "土壤的组成、质地和结构决定它能为植物提供什么，先学土壤的结构和质地。"
+  },
+  {
+    "topicId": "cns_j040",
+    "prerequisiteId": "cns_j022",
+    "strength": "soft",
+    "reason": "根吸收水分和无机盐，要先认识根、茎、叶等器官的结构与功能。"
+  },
+  {
+    "topicId": "cns_j040",
+    "prerequisiteId": "cns_p121",
+    "strength": "soft",
+    "reason": "小学已观察种子萌发先长根，知道根向下生长、吸收水分。"
+  },
+  {
+    "topicId": "cns_j041",
+    "prerequisiteId": "cns_j039",
+    "strength": "hard",
+    "reason": "土壤污染物进入土壤并被吸附、残留，要先认识土壤的组成与结构。"
+  },
+  {
+    "topicId": "cns_j041",
+    "prerequisiteId": "cns_j040",
+    "strength": "soft",
+    "reason": "土壤污染影响植物生长，先学土壤与植物生长的关系。"
+  },
+  {
+    "topicId": "cns_j041",
+    "prerequisiteId": "cns_p176",
+    "strength": "hard",
+    "reason": "小学已知道水污染、空气污染、垃圾等环境问题及其原因，这是学习土壤污染的基础。"
+  },
+  {
+    "topicId": "cns_j041",
+    "prerequisiteId": "cns_p178",
+    "strength": "soft",
+    "reason": "小学已知道垃圾分类、减少垃圾的方法，这是学习防治土壤污染措施的基础。"
+  },
+  {
+    "topicId": "cns_j042",
+    "prerequisiteId": "cns_j039",
+    "strength": "hard",
+    "reason": "水土流失是土壤被冲走，先认识土壤的结构和质地。"
+  },
+  {
+    "topicId": "cns_j042",
+    "prerequisiteId": "cns_p161",
+    "strength": "hard",
+    "reason": "小学已知道流水会侵蚀、搬运、沉积并改变地表，这是理解水土流失成因的基础。"
+  },
+  {
+    "topicId": "cns_j042",
+    "prerequisiteId": "cns_j040",
+    "strength": "soft",
+    "reason": "植被对土壤有保护作用，先认识土壤与植物生长的关系。"
+  },
+  {
+    "topicId": "cns_j042",
+    "prerequisiteId": "cns_p233",
+    "strength": "soft",
+    "reason": "小学已了解保护土壤的一些做法，这是学习土壤保护措施的基础。"
+  },
+  {
+    "topicId": "cns_j043",
+    "prerequisiteId": "cns_j020",
+    "strength": "hard",
+    "reason": "制造是技术与工程的具体实现，先认识技术与工程。"
+  },
+  {
+    "topicId": "cns_j043",
+    "prerequisiteId": "cns_p144",
+    "strength": "hard",
+    "reason": "小学已知道各种工具解决不同问题，这是学习制造中选用工具和材料的基础。"
+  },
+  {
+    "topicId": "cns_j043",
+    "prerequisiteId": "cns_p150",
+    "strength": "soft",
+    "reason": "小学已拆解并认识小车模型的结构和功能，这是认识产品由哪些部分制造装配而成的基础。"
+  },
+  {
+    "topicId": "cns_j044",
+    "prerequisiteId": "cns_j043",
+    "strength": "hard",
+    "reason": "动手制造要先知道制造的基本过程和选材要求。"
+  },
+  {
+    "topicId": "cns_j044",
+    "prerequisiteId": "cns_j021",
+    "strength": "hard",
+    "reason": "制作中要用到明确问题、设计、制作、检验和改进的工程实践过程。"
+  },
+  {
+    "topicId": "cns_j045",
+    "prerequisiteId": "cns_p012",
+    "strength": "hard",
+    "reason": "小学已学过用感官去发现事物，这是认识感觉器官的结构与功能的基础。"
+  },
+  {
+    "topicId": "cns_j045",
+    "prerequisiteId": "cns_p015",
+    "strength": "soft",
+    "reason": "小学已知道要保护眼、耳等感官，这是认识感觉器官功能的基础。"
+  },
+  {
+    "topicId": "cns_j045",
+    "prerequisiteId": "cns_j022",
+    "strength": "soft",
+    "reason": "感觉器官是人体的器官，先认识生物体由细胞、组织、器官、系统构成。"
+  },
+  {
+    "topicId": "cns_j046",
+    "prerequisiteId": "cns_p114",
+    "strength": "hard",
+    "reason": "小学已探究声音是怎样产生的，知道声音由振动产生，这是学习声音产生条件的基础。"
+  },
+  {
+    "topicId": "cns_j046",
+    "prerequisiteId": "cns_p118",
+    "strength": "hard",
+    "reason": "小学已探究声音的传播，知道声音靠物质传播，这是学习声音传播条件的基础。"
+  },
+  {
+    "topicId": "cns_j046",
+    "prerequisiteId": "cns_j045",
+    "strength": "soft",
+    "reason": "耳是听觉的感觉器官，先认识感觉器官和感觉的形成。"
+  },
+  {
+    "topicId": "cns_j047",
+    "prerequisiteId": "cns_j046",
+    "strength": "hard",
+    "reason": "声音的特性由声源的振动决定，先学声音的产生和传播。"
+  },
+  {
+    "topicId": "cns_j047",
+    "prerequisiteId": "cns_p115",
+    "strength": "hard",
+    "reason": "小学已探究声音的强弱与振动的关系，这是学习响度的基础。"
+  },
+  {
+    "topicId": "cns_j047",
+    "prerequisiteId": "cns_p116",
+    "strength": "hard",
+    "reason": "小学已探究声音的高低与振动的关系，这是学习音调的基础。"
+  },
+  {
+    "topicId": "cns_j047",
+    "prerequisiteId": "cns_p119",
+    "strength": "soft",
+    "reason": "小学已知道噪声会损害听力、要保护听力，这是学习噪声控制的基础。"
+  },
+  {
+    "topicId": "cns_j048",
+    "prerequisiteId": "cns_p194",
+    "strength": "hard",
+    "reason": "小学已认识光的反射现象，这是学习光的反射定律的基础。"
+  },
+  {
+    "topicId": "cns_j049",
+    "prerequisiteId": "cns_j048",
+    "strength": "hard",
+    "reason": "折射要与反射、直线传播对比着学，先学光的直线传播与反射。"
+  },
+  {
+    "topicId": "cns_j049",
+    "prerequisiteId": "cns_p196",
+    "strength": "hard",
+    "reason": "小学已制造彩虹，知道白光可以分成多种色光，这是学习色散的基础。"
+  },
+  {
+    "topicId": "cns_j050",
+    "prerequisiteId": "cns_j049",
+    "strength": "hard",
+    "reason": "透镜对光的作用是光的折射造成的，先学光的折射。"
+  },
+  {
+    "topicId": "cns_j050",
+    "prerequisiteId": "cns_p138",
+    "strength": "hard",
+    "reason": "小学已研究放大镜，知道放大镜能把物体放大，这是学习凸透镜的基础。"
+  },
+  {
+    "topicId": "cns_j051",
+    "prerequisiteId": "cns_j050",
+    "strength": "hard",
+    "reason": "眼睛相当于凸透镜成像系统，先学凸透镜成像的特点。"
+  },
+  {
+    "topicId": "cns_j051",
+    "prerequisiteId": "cns_j045",
+    "strength": "hard",
+    "reason": "眼是视觉的感觉器官，先认识感觉器官和感觉的形成。"
+  },
+  {
+    "topicId": "cns_j052",
+    "prerequisiteId": "cns_p153",
+    "strength": "hard",
+    "reason": "小学已学过测量力的大小，这是学习力的测量和力的三要素的基础。"
+  },
+  {
+    "topicId": "cns_j052",
+    "prerequisiteId": "cns_p154",
+    "strength": "soft",
+    "reason": "小学已比较过摩擦力的大小，这是认识摩擦力的基础。"
+  },
+  {
+    "topicId": "cns_j052",
+    "prerequisiteId": "cns_p055",
+    "strength": "soft",
+    "reason": "小学已比较过磁力的大小，对力有大小之分有初步经验。"
+  },
+  {
+    "topicId": "cns_j052",
+    "prerequisiteId": "cns_j015",
+    "strength": "soft",
+    "reason": "力是改变物体运动状态的原因，先学会描述物体的机械运动。"
+  },
+  {
+    "topicId": "cns_j053",
+    "prerequisiteId": "cns_j052",
+    "strength": "hard",
+    "reason": "运动状态的变化是力作用的结果，先认识力的概念和常见的力。"
+  },
+  {
+    "topicId": "cns_j053",
+    "prerequisiteId": "cns_j015",
+    "strength": "hard",
+    "reason": "要判断运动状态是否改变，先会描述物体的运动与静止。"
+  },
+  {
+    "topicId": "cns_j054",
+    "prerequisiteId": "cns_j052",
+    "strength": "hard",
+    "reason": "压强由压力和受力面积决定，先认识力的概念。"
+  },
+  {
+    "topicId": "cns_j054",
+    "prerequisiteId": "cns_j033",
+    "strength": "soft",
+    "reason": "液体压强的计算用到液体的密度，先理解密度。"
+  },
+  {
+    "topicId": "cns_j055",
+    "prerequisiteId": "cns_j014",
+    "strength": "hard",
+    "reason": "人造卫星是人类探索宇宙的成果，先了解人类认识宇宙和航天探测的历程。"
+  },
+  {
+    "topicId": "cns_j055",
+    "prerequisiteId": "cns_j052",
+    "strength": "soft",
+    "reason": "火箭的升空要用到力的作用是相互的，先学力。"
+  },
+  {
+    "topicId": "cns_j056",
+    "prerequisiteId": "cns_j055",
+    "strength": "hard",
+    "reason": "空间站和探测器都是航天器，先认识人造卫星与航天器的基本原理。"
+  },
+  {
+    "topicId": "cns_j057",
+    "prerequisiteId": "cns_j030",
+    "strength": "soft",
+    "reason": "摩擦起电是电子的转移，先认识原子由原子核和核外电子构成。"
+  },
+  {
+    "topicId": "cns_j057",
+    "prerequisiteId": "cns_p127",
+    "strength": "soft",
+    "reason": "小学已认识电与生活的关系，这是进一步认识电荷与电流的起点。"
+  },
+  {
+    "topicId": "cns_j058",
+    "prerequisiteId": "cns_j057",
+    "strength": "hard",
+    "reason": "电流是电荷的定向移动，先认识电荷。"
+  },
+  {
+    "topicId": "cns_j058",
+    "prerequisiteId": "cns_p129",
+    "strength": "hard",
+    "reason": "小学已连接过简易电路，这是学习串联和并联电路的基础。"
+  },
+  {
+    "topicId": "cns_j058",
+    "prerequisiteId": "cns_p132",
+    "strength": "soft",
+    "reason": "小学已探究过用电器内部是怎样连接的，对串联、并联有初步认识。"
+  },
+  {
+    "topicId": "cns_j059",
+    "prerequisiteId": "cns_p131",
+    "strength": "hard",
+    "reason": "小学已区分导体和绝缘体，这是学习物质导电性和电阻的基础。"
+  },
+  {
+    "topicId": "cns_j059",
+    "prerequisiteId": "cns_j058",
+    "strength": "hard",
+    "reason": "电阻是对电流的阻碍作用，先学电流和电路。"
+  },
+  {
+    "topicId": "cns_j060",
+    "prerequisiteId": "cns_j058",
+    "strength": "hard",
+    "reason": "电压表的接法和电压规律都要和电流表、电路的连接对照着学，先学电流与电路。"
+  },
+  {
+    "topicId": "cns_j061",
+    "prerequisiteId": "cns_j060",
+    "strength": "hard",
+    "reason": "欧姆定律把电流、电压和电阻联系起来，先学电压及其测量。"
+  },
+  {
+    "topicId": "cns_j061",
+    "prerequisiteId": "cns_j059",
+    "strength": "hard",
+    "reason": "欧姆定律中的电阻来自导体对电流的阻碍作用，先学物质的导电性。"
+  },
+  {
+    "topicId": "cns_j062",
+    "prerequisiteId": "cns_j061",
+    "strength": "hard",
+    "reason": "伏安法测电阻和串并联电路的计算都用到欧姆定律，先学欧姆定律。"
+  },
+  {
+    "topicId": "cns_j063",
+    "prerequisiteId": "cns_p094",
+    "strength": "hard",
+    "reason": "小学已知道地球是水的星球、水分布在海洋陆地等处，这是学习水的分布和比重的基础。"
+  },
+  {
+    "topicId": "cns_j063",
+    "prerequisiteId": "cns_p067",
+    "strength": "hard",
+    "reason": "小学已探究水到哪里去了，知道水会蒸发，这是学习水循环的基础。"
+  },
+  {
+    "topicId": "cns_j063",
+    "prerequisiteId": "cns_j035",
+    "strength": "soft",
+    "reason": "水循环中的蒸发、凝结涉及汽化和液化，先学物态变化。"
+  },
+  {
+    "topicId": "cns_j064",
+    "prerequisiteId": "cns_p073",
+    "strength": "hard",
+    "reason": "小学已探究水能溶解多少物质，这是学习饱和溶液和溶解度的基础。"
+  },
+  {
+    "topicId": "cns_j064",
+    "prerequisiteId": "cns_p074",
+    "strength": "soft",
+    "reason": "小学已探究加快溶解的方法，对影响溶解的因素有初步认识。"
+  },
+  {
+    "topicId": "cns_j064",
+    "prerequisiteId": "cns_j029",
+    "strength": "soft",
+    "reason": "物质溶解要用分子的运动和分子间有间隔来解释，先建立分子模型。"
+  },
+  {
+    "topicId": "cns_j065",
+    "prerequisiteId": "cns_j063",
+    "strength": "hard",
+    "reason": "海洋是水圈的主体，先认识地球上水的分布和水循环。"
+  },
+  {
+    "topicId": "cns_j065",
+    "prerequisiteId": "cns_j038",
+    "strength": "soft",
+    "reason": "海底地形与陆地地形相对应，先认识地球表面的海陆分布和地形。"
+  },
+  {
+    "topicId": "cns_j066",
+    "prerequisiteId": "cns_j054",
+    "strength": "hard",
+    "reason": "浮力来源于液体对物体上下表面的压力差，先学压强和液体压强。"
+  },
+  {
+    "topicId": "cns_j066",
+    "prerequisiteId": "cns_p170",
+    "strength": "soft",
+    "reason": "小学已研究过用浮的材料造船，对物体在水中的浮沉有初步经验。"
+  },
+  {
+    "topicId": "cns_j067",
+    "prerequisiteId": "cns_j066",
+    "strength": "hard",
+    "reason": "浮沉由浮力与重力的大小关系决定，先学浮力和阿基米德原理。"
+  },
+  {
+    "topicId": "cns_j067",
+    "prerequisiteId": "cns_j033",
+    "strength": "hard",
+    "reason": "用密度比较判断浮沉，先理解密度。"
+  },
+  {
+    "topicId": "cns_j067",
+    "prerequisiteId": "cns_j053",
+    "strength": "soft",
+    "reason": "漂浮和悬浮时重力与浮力是一对平衡力，先学二力平衡。"
+  },
+  {
+    "topicId": "cns_j067",
+    "prerequisiteId": "cns_p171",
+    "strength": "soft",
+    "reason": "小学已研究用沉的材料造船，知道船要增大排开水的体积才能浮起来。"
+  },
+  {
+    "topicId": "cns_j068",
+    "prerequisiteId": "cns_j063",
+    "strength": "hard",
+    "reason": "认识淡水的有限性，先认识地球上水的分布和各类水体的比重。"
+  },
+  {
+    "topicId": "cns_j068",
+    "prerequisiteId": "cns_p177",
+    "strength": "hard",
+    "reason": "小学已学过珍惜水资源，这是学习水资源的利用和保护的基础。"
+  },
+  {
+    "topicId": "cns_j069",
+    "prerequisiteId": "cns_j021",
+    "strength": "hard",
+    "reason": "建筑结构的设计属于工程实践，先学工程实践的基本过程。"
+  },
+  {
+    "topicId": "cns_j069",
+    "prerequisiteId": "cns_p206",
+    "strength": "hard",
+    "reason": "小学已了解住房的结构和功能，这是学习建筑结构与功能的基础。"
+  },
+  {
+    "topicId": "cns_j069",
+    "prerequisiteId": "cns_j052",
+    "strength": "soft",
+    "reason": "结构的承重涉及受力分析，先认识力。"
+  },
+  {
+    "topicId": "cns_j070",
+    "prerequisiteId": "cns_j069",
+    "strength": "hard",
+    "reason": "桥梁是一种特殊的建筑结构，先学建筑结构与功能。"
+  },
+  {
+    "topicId": "cns_j071",
+    "prerequisiteId": "cns_j070",
+    "strength": "hard",
+    "reason": "浮桥是桥梁的一种，先学桥梁的结构与制作。"
+  },
+  {
+    "topicId": "cns_j071",
+    "prerequisiteId": "cns_j067",
+    "strength": "hard",
+    "reason": "浮桥靠浮力托起桥面，先学物体的浮沉条件及应用。"
+  },
+  {
+    "topicId": "cns_j071",
+    "prerequisiteId": "cns_p238",
+    "strength": "soft",
+    "reason": "小学已制作并测试过小船，对浮力和载重有初步经验。"
+  },
+  {
     "topicId": "cne_j062",
     "prerequisiteId": "cne_j010",
     "strength": "soft",

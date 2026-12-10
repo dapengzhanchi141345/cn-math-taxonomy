@@ -208,7 +208,7 @@ test('数据仓不含网站源码：不跑浏览器测试，不引用网站目�
   // （diagnose/engine.js、children/history.html、wrongbook/wrongbook.js、english/scenes.js、
   // finals/finals.js、explore/app.js），全部保留；
   // 仅禁止无测试引用的目录（assets 标记页 / goods）进仓——上游"纯数据仓"版的 8 目录禁令
-  // 与 fork 站点层冲突（12-09），此处按 fork 语义放宽。
+  // 与 fork 站点层冲突（12-09 第 1 次、12-10 第 2 次），此处按 fork 语义放宽。
   for (const d of ['assets', 'goods']) {
     const tracked = fs.existsSync(path.join(ROOT, d, 'index.html')) || fs.existsSync(path.join(ROOT, d, 'app.js'));
     assert.ok(!tracked, '网站目录不应留在数据仓：' + d);
