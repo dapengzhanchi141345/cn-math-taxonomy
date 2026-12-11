@@ -56,11 +56,11 @@ test('修正落在构建源头：sci_g*.py 不再登记这 7 个 key，旧 ID �
   });
   Object.keys(RETIRED).forEach((id) => assert.ok(!out.ids.includes(id), id + ' 仍在 sci_ids'));
   // 12-10: 科学点源脚本分两族——小学 cns_p（sci_g1..6/sci_lib，262 点）+ 初中浙教版 cns_j
-  // （sci_j_g7a/g7b/g8a/g8b/sci_j_lib，96 点，12-09/12-10 批次）。原"源脚本=全部科学点"的总数
-  // 断言随浙教版批次过期，改为逐族核对 + 两族合计=全部科学点（只增不减）。
+  // （sci_j_g7a/g7b/g8a/g8b/g9a/g9b/sci_j_lib，142 点，12-09/12-10/12-11 批次）。原"源脚本=全部科学点"
+  // 的总数断言随浙教版批次过期，改为逐族核对 + 两族合计=全部科学点（只增不减）。
   const outJ = JSON.parse(spawnSync('python3', ['-c', [
     "import sys", "sys.path.insert(0, 'scripts')",
-    "import sci_j_g7a, sci_j_g7b, sci_j_g8a, sci_j_g8b  # 注册副作用: TOPICS 填充在 g 模块",
+    "import sci_j_g7a, sci_j_g7b, sci_j_g8a, sci_j_g8b, sci_j_g9a, sci_j_g9b  # 注册副作用: TOPICS 填充在 g 模块",
     "from sci_j_lib import TOPICS", 'import json',
     "print(json.dumps({'keys': [t['key'] for t in TOPICS]}))"
   ].join('\n'), { cwd: ROOT, encoding: 'utf8' }]).stdout);
@@ -78,8 +78,8 @@ test('旧 7 个 ID 有别名，指向仍存在的小学科学知识点', () => {
   });
 });
 
-test('科学 358 个（262 小学 cns_p + 96 初中浙教版 cns_j，12-09/12-10 批次）、全站 4221+ 个知识点（含 2026-11-20 补强批新增的高中地理 119、生物 135、历史 120，高中语文 144，高中思想政治 153，以及 11-30 上游新增 13 个小学数学点）；每个科学点 4 题；先修都指向更靠前的点', () => {
-  // 12-10: 科学点数随浙教版批次 262→333→358（8B 25 点），总数只增不减，不钉死。
+test('科学 404 个（262 小学 cns_p + 142 初中浙教版 cns_j，12-09/12-10/12-11 批次）、全站 4221+ 个知识点（含 2026-11-20 补强批新增的高中地理 119、生物 135、历史 120，高中语文 144，高中思想政治 153，以及 11-30 上游新增 13 个小学数学点）；每个科学点 4 题；先修都指向更靠前的点', () => {
+  // 12-10: 科学点数随浙教版批次 262→333→358（8B 25 点）；12-11: →404（g9a/g9b 46 点），总数只增不减，不钉死。
   assert.ok(sci.length >= 262, '科学点数只增不减');
   // 11-30 上游新增 cnm_p286–cnm_p298：规模只增不减，不把总数钉死。
   assert.ok(topics.length >= 4221, '全站知识点只增不减');

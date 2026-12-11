@@ -30033,7 +30033,7 @@
     "topicId": "cns_j049",
     "prerequisiteId": "cns_j048",
     "strength": "hard",
-    "reason": "折射要与反射、直线传播对比着学，先学光的直线传播与反射。"
+    "reason": "折射要与反射对比着学，先学光的反射与平面镜成像。"
   },
   {
     "topicId": "cns_j049",
@@ -30564,34 +30564,10 @@
     "reason": "电动机是电生动，发电机是动生电，二者对比着学。"
   },
   {
-    "topicId": "cns_j086",
-    "prerequisiteId": "cns_j060",
-    "strength": "hard",
-    "reason": "电功和电功率要用到电压，先学电压及其测量。"
-  },
-  {
-    "topicId": "cns_j086",
-    "prerequisiteId": "cns_j061",
-    "strength": "soft",
-    "reason": "电功率的变形计算常与欧姆定律联用，先学欧姆定律。"
-  },
-  {
-    "topicId": "cns_j086",
-    "prerequisiteId": "cns_p080",
-    "strength": "soft",
-    "reason": "小学已知道运动的物体具有能量、能量可以转化，这是理解电能转化的基础。"
-  },
-  {
-    "topicId": "cns_j086",
-    "prerequisiteId": "cns_p179",
-    "strength": "soft",
-    "reason": "小学已学过怎样节约能源，这是理解节约用电的基础。"
-  },
-  {
     "topicId": "cns_j087",
-    "prerequisiteId": "cns_j086",
+    "prerequisiteId": "cns_j058",
     "strength": "hard",
-    "reason": "电能表和熔断器的作用要用到电能和电功率，先学电能与电功率。"
+    "reason": "家庭电路是串、并联电路的实际应用，先学电流与电路。"
   },
   {
     "topicId": "cns_j087",
@@ -30748,6 +30724,654 @@
     "prerequisiteId": "cns_j021",
     "strength": "hard",
     "reason": "设计和制作要按工程实践的过程进行，先学像工程师那样实践。"
+  },
+  {
+    "topicId": "cns_j097",
+    "prerequisiteId": "cns_j064",
+    "strength": "hard",
+    "reason": "酸碱性是溶液的性质，先学生活中的水溶液。"
+  },
+  {
+    "topicId": "cns_j097",
+    "prerequisiteId": "cns_j037",
+    "strength": "hard",
+    "reason": "酸碱指示剂遇酸碱变色是化学变化的现象，先学物质的变化与性质。"
+  },
+  {
+    "topicId": "cns_j098",
+    "prerequisiteId": "cns_j097",
+    "strength": "hard",
+    "reason": "酸的性质先要认识溶液的酸性与指示剂的变色，先学物质的酸碱性。"
+  },
+  {
+    "topicId": "cns_j098",
+    "prerequisiteId": "cns_j032",
+    "strength": "hard",
+    "reason": "写出酸的化学式和有关反应要用到化学式，先学用化学式表示物质。"
+  },
+  {
+    "topicId": "cns_j098",
+    "prerequisiteId": "cns_j074",
+    "strength": "soft",
+    "reason": "酸与金属、金属氧化物的反应可以用化学方程式表示，先学化学方程式。"
+  },
+  {
+    "topicId": "cns_j099",
+    "prerequisiteId": "cns_j098",
+    "strength": "hard",
+    "reason": "碱的性质要与酸对照着学（如中和反应），先学酸的性质。"
+  },
+  {
+    "topicId": "cns_j100",
+    "prerequisiteId": "cns_j099",
+    "strength": "hard",
+    "reason": "盐可由酸和碱反应得到，其性质要与酸、碱对照着学，先学碱的性质。"
+  },
+  {
+    "topicId": "cns_j101",
+    "prerequisiteId": "cns_j100",
+    "strength": "hard",
+    "reason": "化肥大多是盐，物质的鉴别也要用到盐的性质，先学常见的盐及其性质。"
+  },
+  {
+    "topicId": "cns_j101",
+    "prerequisiteId": "cns_j074",
+    "strength": "hard",
+    "reason": "鉴别物质时要写出反应的化学方程式，先学化学反应中物质质量的关系。"
+  },
+  {
+    "topicId": "cns_j101",
+    "prerequisiteId": "cns_p222",
+    "strength": "soft",
+    "reason": "小学已认识地球家园里的化学变化，这是理解物质转化的基础。"
+  },
+  {
+    "topicId": "cns_j102",
+    "prerequisiteId": "cns_j053",
+    "strength": "hard",
+    "reason": "做功要看物体在力的方向上是否移动，先学运动与相互作用。"
+  },
+  {
+    "topicId": "cns_j102",
+    "prerequisiteId": "cns_p080",
+    "strength": "soft",
+    "reason": "小学已认识运动的物体具有能量，这是认识做功与能量变化的基础。"
+  },
+  {
+    "topicId": "cns_j103",
+    "prerequisiteId": "cns_j102",
+    "strength": "hard",
+    "reason": "动能和势能的变化要通过做功来量度，先学功和功率。"
+  },
+  {
+    "topicId": "cns_j103",
+    "prerequisiteId": "cns_j033",
+    "strength": "hard",
+    "reason": "动能与质量有关、重力势能与质量和高度有关，先学质量。"
+  },
+  {
+    "topicId": "cns_j104",
+    "prerequisiteId": "cns_j003",
+    "strength": "hard",
+    "reason": "内能与热量都与温度有关，先学温度的测量。"
+  },
+  {
+    "topicId": "cns_j104",
+    "prerequisiteId": "cns_j029",
+    "strength": "hard",
+    "reason": "内能是分子热运动的动能与势能的总和，先学建构分子模型。"
+  },
+  {
+    "topicId": "cns_j104",
+    "prerequisiteId": "cns_j034",
+    "strength": "soft",
+    "reason": "熔化吸热、凝固放热是热传递改变内能的实例，先学熔化和凝固。"
+  },
+  {
+    "topicId": "cns_j104",
+    "prerequisiteId": "cns_j103",
+    "strength": "soft",
+    "reason": "克服摩擦做功使机械能转化为内能，与机械能的转化对照着学。"
+  },
+  {
+    "topicId": "cns_j104",
+    "prerequisiteId": "cns_p182",
+    "strength": "soft",
+    "reason": "小学已探究温度不同的物体相互接触时的变化，这是理解热传递的基础。"
+  },
+  {
+    "topicId": "cns_j105",
+    "prerequisiteId": "cns_j061",
+    "strength": "hard",
+    "reason": "电功、电功率的变形计算要用到欧姆定律，先学欧姆定律。"
+  },
+  {
+    "topicId": "cns_j105",
+    "prerequisiteId": "cns_j102",
+    "strength": "hard",
+    "reason": "电功率是电流做功的快慢，计算电功和电功率要先理解功和功率的含义。"
+  },
+  {
+    "topicId": "cns_j106",
+    "prerequisiteId": "cns_j105",
+    "strength": "hard",
+    "reason": "电热是电能转化为内能的一种情形，先学电功与电功率。"
+  },
+  {
+    "topicId": "cns_j106",
+    "prerequisiteId": "cns_j104",
+    "strength": "soft",
+    "reason": "电流产生的热量使导体内能增加，先学物体的内能。"
+  },
+  {
+    "topicId": "cns_j107",
+    "prerequisiteId": "cns_j030",
+    "strength": "hard",
+    "reason": "核能来自原子核的变化，先学原子的结构模型。"
+  },
+  {
+    "topicId": "cns_j107",
+    "prerequisiteId": "cns_j031",
+    "strength": "soft",
+    "reason": "核反应使一种元素变成另一种元素，先学探究物质组成的奥秘。"
+  },
+  {
+    "topicId": "cns_j107",
+    "prerequisiteId": "cns_p096",
+    "strength": "soft",
+    "reason": "小学已认识发光发热的太阳，这是了解太阳能量来源于核聚变的基础。"
+  },
+  {
+    "topicId": "cns_j108",
+    "prerequisiteId": "cns_j103",
+    "strength": "hard",
+    "reason": "机械能的相互转化是能量转化的实例，先学机械能及其转化。"
+  },
+  {
+    "topicId": "cns_j108",
+    "prerequisiteId": "cns_j104",
+    "strength": "hard",
+    "reason": "热传递是内能的转移，克服摩擦做功是机械能转化为内能，先学物体的内能。"
+  },
+  {
+    "topicId": "cns_j108",
+    "prerequisiteId": "cns_j105",
+    "strength": "soft",
+    "reason": "电能转化为其他形式的能是转化的常见实例，先学电功与电功率。"
+  },
+  {
+    "topicId": "cns_j108",
+    "prerequisiteId": "cns_j084",
+    "strength": "soft",
+    "reason": "电动机把电能转化为机械能，是能量转化的实例。"
+  },
+  {
+    "topicId": "cns_j108",
+    "prerequisiteId": "cns_p080",
+    "strength": "hard",
+    "reason": "小学已认识运动和能量，知道能量可以转化，这是系统学习能的转化的基础。"
+  },
+  {
+    "topicId": "cns_j109",
+    "prerequisiteId": "cns_j108",
+    "strength": "hard",
+    "reason": "能量守恒是对能量转化和转移规律的总结，先学能的转化与转移。"
+  },
+  {
+    "topicId": "cns_j109",
+    "prerequisiteId": "cns_j106",
+    "strength": "soft",
+    "reason": "电热是电能全部转化为内能的实例，可用来理解能量守恒。"
+  },
+  {
+    "topicId": "cns_j110",
+    "prerequisiteId": "cns_j022",
+    "strength": "hard",
+    "reason": "神经元和神经系统是细胞到系统的层次实例，先学生物体的结构层次。"
+  },
+  {
+    "topicId": "cns_j110",
+    "prerequisiteId": "cns_j045",
+    "strength": "hard",
+    "reason": "神经系统接受感觉器官传来的信息，先学感觉世界。"
+  },
+  {
+    "topicId": "cns_j110",
+    "prerequisiteId": "cns_p188",
+    "strength": "hard",
+    "reason": "小学已学过身体的“总指挥”（大脑），这是学习神经系统结构的基础。"
+  },
+  {
+    "topicId": "cns_j111",
+    "prerequisiteId": "cns_j110",
+    "strength": "hard",
+    "reason": "反射要靠神经系统完成，先学神经系统的结构。"
+  },
+  {
+    "topicId": "cns_j112",
+    "prerequisiteId": "cns_j092",
+    "strength": "hard",
+    "reason": "激素由内分泌腺分泌后通过血液循环运送到全身，先学血液循环。"
+  },
+  {
+    "topicId": "cns_j112",
+    "prerequisiteId": "cns_j111",
+    "strength": "soft",
+    "reason": "神经调节与激素调节要对比着学，先学反射与反射弧。"
+  },
+  {
+    "topicId": "cns_j113",
+    "prerequisiteId": "cns_j111",
+    "strength": "hard",
+    "reason": "先天性行为和学习行为都以神经系统的反射为基础，先学反射与反射弧。"
+  },
+  {
+    "topicId": "cns_j113",
+    "prerequisiteId": "cns_p165",
+    "strength": "hard",
+    "reason": "小学已做过蚯蚓的选择实验，知道动物对环境刺激会作出反应，这是学习动物行为的基础。"
+  },
+  {
+    "topicId": "cns_j113",
+    "prerequisiteId": "cns_p166",
+    "strength": "soft",
+    "reason": "小学已观察环境改变时生物的反应，这是认识植物感应性的基础。"
+  },
+  {
+    "topicId": "cns_j114",
+    "prerequisiteId": "cns_j012",
+    "strength": "hard",
+    "reason": "生命起源涉及原始地球的环境，先学认识地球。"
+  },
+  {
+    "topicId": "cns_j114",
+    "prerequisiteId": "cns_j006",
+    "strength": "soft",
+    "reason": "原始生命是细胞出现之前的结构，先学细胞的结构和功能。"
+  },
+  {
+    "topicId": "cns_j114",
+    "prerequisiteId": "cns_p214",
+    "strength": "soft",
+    "reason": "小学已认识古代生物的多样性，这是了解生命起源与进化的基础。"
+  },
+  {
+    "topicId": "cns_j115",
+    "prerequisiteId": "cns_j114",
+    "strength": "hard",
+    "reason": "进化是生命起源之后的历程，先学生命的起源。"
+  },
+  {
+    "topicId": "cns_j115",
+    "prerequisiteId": "cns_j010",
+    "strength": "hard",
+    "reason": "进化历程与生物的分类等级相对应，先学生物的分类。"
+  },
+  {
+    "topicId": "cns_j115",
+    "prerequisiteId": "cns_j011",
+    "strength": "soft",
+    "reason": "进化产生了生物多样性，先学生物多样性。"
+  },
+  {
+    "topicId": "cns_j115",
+    "prerequisiteId": "cns_p214",
+    "strength": "hard",
+    "reason": "小学已认识古代生物的多样性和化石，这是学习进化证据的基础。"
+  },
+  {
+    "topicId": "cns_j116",
+    "prerequisiteId": "cns_j115",
+    "strength": "hard",
+    "reason": "自然选择是对进化原因的解释，先学进化的证据。"
+  },
+  {
+    "topicId": "cns_j116",
+    "prerequisiteId": "cns_p166",
+    "strength": "soft",
+    "reason": "小学已观察环境改变时生物的反应，这是理解适应环境的基础。"
+  },
+  {
+    "topicId": "cns_j117",
+    "prerequisiteId": "cns_j023",
+    "strength": "hard",
+    "reason": "遗传物质通过生殖细胞传给后代，先学人和动物的生殖与发育。"
+  },
+  {
+    "topicId": "cns_j117",
+    "prerequisiteId": "cns_p213",
+    "strength": "soft",
+    "reason": "小学已观察相貌各异的我们，这是认识遗传和变异现象的基础。"
+  },
+  {
+    "topicId": "cns_j118",
+    "prerequisiteId": "cns_j117",
+    "strength": "hard",
+    "reason": "基因的传递和显隐性要以基因与染色体的关系为基础，先学遗传物质与基因。"
+  },
+  {
+    "topicId": "cns_j119",
+    "prerequisiteId": "cns_j118",
+    "strength": "hard",
+    "reason": "变异与遗传规律紧密相连，隐性致病基因的相遇要用到基因的显隐性，先学遗传规律。"
+  },
+  {
+    "topicId": "cns_j119",
+    "prerequisiteId": "cns_j025",
+    "strength": "soft",
+    "reason": "无性生殖能保持亲本性状，与育种中的有性杂交对比着学。"
+  },
+  {
+    "topicId": "cns_j120",
+    "prerequisiteId": "cns_j109",
+    "strength": "hard",
+    "reason": "认识能源要以能量的转化与守恒为基础，先学能量守恒定律与转化效率。"
+  },
+  {
+    "topicId": "cns_j120",
+    "prerequisiteId": "cns_j107",
+    "strength": "soft",
+    "reason": "核能是能源的一种，先学核能。"
+  },
+  {
+    "topicId": "cns_j120",
+    "prerequisiteId": "cns_p179",
+    "strength": "hard",
+    "reason": "小学已学过合理利用能源，这是认识能源的基础。"
+  },
+  {
+    "topicId": "cns_j120",
+    "prerequisiteId": "cns_j073",
+    "strength": "soft",
+    "reason": "化石燃料通过燃烧释放能量，先学燃烧。"
+  },
+  {
+    "topicId": "cns_j121",
+    "prerequisiteId": "cns_j120",
+    "strength": "hard",
+    "reason": "能源的利用与开发要先认识能源的分类与特点。"
+  },
+  {
+    "topicId": "cns_j121",
+    "prerequisiteId": "cns_j081",
+    "strength": "hard",
+    "reason": "化石能源的利用与气候变化相关，先学大气与气候的演变。"
+  },
+  {
+    "topicId": "cns_j121",
+    "prerequisiteId": "cns_j075",
+    "strength": "soft",
+    "reason": "化石燃料的使用造成空气污染，先学保护我们呼吸的空气。"
+  },
+  {
+    "topicId": "cns_j122",
+    "prerequisiteId": "cns_j014",
+    "strength": "hard",
+    "reason": "现代宇宙学说是人类对宇宙认识的发展，先学人类对宇宙的探索。"
+  },
+  {
+    "topicId": "cns_j123",
+    "prerequisiteId": "cns_j013",
+    "strength": "hard",
+    "reason": "要解释太阳系是怎样形成的，先认识太阳系的组成与结构。"
+  },
+  {
+    "topicId": "cns_j123",
+    "prerequisiteId": "cns_j122",
+    "strength": "soft",
+    "reason": "星云是宇宙演化中形成的物质，先了解现代宇宙学说。"
+  },
+  {
+    "topicId": "cns_j124",
+    "prerequisiteId": "cns_j123",
+    "strength": "hard",
+    "reason": "恒星由星云收缩诞生，先学太阳系（恒星）是怎样形成的。"
+  },
+  {
+    "topicId": "cns_j125",
+    "prerequisiteId": "cns_j123",
+    "strength": "hard",
+    "reason": "地球是太阳系形成过程中聚集形成的行星，先学太阳系的形成。"
+  },
+  {
+    "topicId": "cns_j125",
+    "prerequisiteId": "cns_j018",
+    "strength": "soft",
+    "reason": "地球的演化包括地壳的变动，先学板块构造学说。"
+  },
+  {
+    "topicId": "cns_j126",
+    "prerequisiteId": "cns_j115",
+    "strength": "hard",
+    "reason": "人类的进化是生物进化的一部分，先学进化的证据。"
+  },
+  {
+    "topicId": "cns_j126",
+    "prerequisiteId": "cns_j116",
+    "strength": "soft",
+    "reason": "人类进化也遵循自然选择，先学自然选择与生物进化。"
+  },
+  {
+    "topicId": "cns_j127",
+    "prerequisiteId": "cns_j117",
+    "strength": "hard",
+    "reason": "DNA 是主要的遗传物质，先学遗传物质与基因。"
+  },
+  {
+    "topicId": "cns_j127",
+    "prerequisiteId": "cns_j118",
+    "strength": "soft",
+    "reason": "遗传病的遗传方式与遗传规律有关，先学遗传规律。"
+  },
+  {
+    "topicId": "cns_j128",
+    "prerequisiteId": "cns_j117",
+    "strength": "hard",
+    "reason": "转基因要把基因转入生物体，先学遗传物质与基因。"
+  },
+  {
+    "topicId": "cns_j128",
+    "prerequisiteId": "cns_j127",
+    "strength": "soft",
+    "reason": "转基因的操作对象是 DNA 片段，先学 DNA 的结构。"
+  },
+  {
+    "topicId": "cns_j128",
+    "prerequisiteId": "cns_j025",
+    "strength": "soft",
+    "reason": "克隆属于无性繁殖，与植物的无性生殖相通。"
+  },
+  {
+    "topicId": "cns_j129",
+    "prerequisiteId": "cns_p166",
+    "strength": "hard",
+    "reason": "小学已认识环境改变对生物的影响，这是学习生物与环境相互作用的基础。"
+  },
+  {
+    "topicId": "cns_j129",
+    "prerequisiteId": "cns_j011",
+    "strength": "soft",
+    "reason": "生物对环境的适应形成了生物多样性，先学生物多样性。"
+  },
+  {
+    "topicId": "cns_j130",
+    "prerequisiteId": "cns_j129",
+    "strength": "hard",
+    "reason": "种群数量的变化受环境因素影响，先学生物与环境的相互作用。"
+  },
+  {
+    "topicId": "cns_j131",
+    "prerequisiteId": "cns_j130",
+    "strength": "hard",
+    "reason": "群落由多个种群组成，先学种群。"
+  },
+  {
+    "topicId": "cns_j132",
+    "prerequisiteId": "cns_j131",
+    "strength": "hard",
+    "reason": "生态系统由群落和无机环境组成，先学生物群落。"
+  },
+  {
+    "topicId": "cns_j132",
+    "prerequisiteId": "cns_p167",
+    "strength": "hard",
+    "reason": "小学已学食物链和食物网，这是学习生态系统组成与食物网的基础。"
+  },
+  {
+    "topicId": "cns_j133",
+    "prerequisiteId": "cns_j132",
+    "strength": "hard",
+    "reason": "能量和物质沿食物链、食物网流动，先学生态系统的组成与食物网。"
+  },
+  {
+    "topicId": "cns_j133",
+    "prerequisiteId": "cns_j080",
+    "strength": "hard",
+    "reason": "物质循环以氧、碳的循环为典型，先学大气圈中氧、碳的循环。"
+  },
+  {
+    "topicId": "cns_j133",
+    "prerequisiteId": "cns_p096",
+    "strength": "soft",
+    "reason": "太阳是能量的来源，小学已学太阳光和热。"
+  },
+  {
+    "topicId": "cns_j134",
+    "prerequisiteId": "cns_j133",
+    "strength": "hard",
+    "reason": "生态平衡建立在能量流动和物质循环的基础上，先学能量流动与物质循环。"
+  },
+  {
+    "topicId": "cns_j135",
+    "prerequisiteId": "cns_p190",
+    "strength": "soft",
+    "reason": "小学已学制订健康生活计划，这是认识健康的基础。"
+  },
+  {
+    "topicId": "cns_j135",
+    "prerequisiteId": "cns_j089",
+    "strength": "soft",
+    "reason": "合理饮食是健康的基础，先学食物与营养。"
+  },
+  {
+    "topicId": "cns_j136",
+    "prerequisiteId": "cns_j026",
+    "strength": "hard",
+    "reason": "细菌是常见的病原体，先学细菌和真菌的结构与繁殖。"
+  },
+  {
+    "topicId": "cns_j136",
+    "prerequisiteId": "cns_j027",
+    "strength": "hard",
+    "reason": "病毒是常见的病原体，先学病毒的结构与增殖。"
+  },
+  {
+    "topicId": "cns_j136",
+    "prerequisiteId": "cns_j135",
+    "strength": "soft",
+    "reason": "传染病是影响健康的因素之一，先学健康的含义。"
+  },
+  {
+    "topicId": "cns_j137",
+    "prerequisiteId": "cns_j136",
+    "strength": "hard",
+    "reason": "防线是抵御病原体的，先学传染病及其预防。"
+  },
+  {
+    "topicId": "cns_j137",
+    "prerequisiteId": "cns_j091",
+    "strength": "hard",
+    "reason": "吞噬细胞和淋巴细胞属于血液中的白细胞，先学血液。"
+  },
+  {
+    "topicId": "cns_j138",
+    "prerequisiteId": "cns_j137",
+    "strength": "hard",
+    "reason": "特异性免疫是第三道防线，先学人体的三道防线。"
+  },
+  {
+    "topicId": "cns_j139",
+    "prerequisiteId": "cns_j135",
+    "strength": "hard",
+    "reason": "非传染性疾病是影响健康的另一类疾病，先学健康的含义与影响因素。"
+  },
+  {
+    "topicId": "cns_j139",
+    "prerequisiteId": "cns_j112",
+    "strength": "soft",
+    "reason": "糖尿病与胰岛素这类激素有关，先学人体的激素调节。"
+  },
+  {
+    "topicId": "cns_j140",
+    "prerequisiteId": "cns_j135",
+    "strength": "hard",
+    "reason": "生活方式是影响健康的重要因素，先学健康的含义与影响因素。"
+  },
+  {
+    "topicId": "cns_j140",
+    "prerequisiteId": "cns_j089",
+    "strength": "hard",
+    "reason": "均衡饮食是健康生活方式的内容，先学食物与营养。"
+  },
+  {
+    "topicId": "cns_j140",
+    "prerequisiteId": "cns_j139",
+    "strength": "soft",
+    "reason": "健康的生活方式能预防非传染性疾病，先学非传染性疾病。"
+  },
+  {
+    "topicId": "cns_j141",
+    "prerequisiteId": "cns_p176",
+    "strength": "hard",
+    "reason": "小学已学我们面临的环境问题，这是认识人口增长带来环境压力的基础。"
+  },
+  {
+    "topicId": "cns_j141",
+    "prerequisiteId": "cns_j041",
+    "strength": "soft",
+    "reason": "人口增长加剧土壤污染，先学土壤污染及其防治。"
+  },
+  {
+    "topicId": "cns_j141",
+    "prerequisiteId": "cns_j042",
+    "strength": "soft",
+    "reason": "人口增长加剧水土流失，先学水土流失与土壤保护。"
+  },
+  {
+    "topicId": "cns_j142",
+    "prerequisiteId": "cns_j081",
+    "strength": "hard",
+    "reason": "碳排放影响气候变化，先学大气与气候的演变。"
+  },
+  {
+    "topicId": "cns_j142",
+    "prerequisiteId": "cns_j141",
+    "strength": "soft",
+    "reason": "人口和能源消耗增长使碳排放增加，先学人口增长与环境压力。"
+  },
+  {
+    "topicId": "cns_j143",
+    "prerequisiteId": "cns_j141",
+    "strength": "hard",
+    "reason": "可持续发展是为解决人口与资源环境矛盾提出的，先学人口增长与环境压力。"
+  },
+  {
+    "topicId": "cns_j143",
+    "prerequisiteId": "cns_j142",
+    "strength": "hard",
+    "reason": "低碳生活是实现可持续发展的重要途径，先学低碳生活。"
+  },
+  {
+    "topicId": "cns_j143",
+    "prerequisiteId": "cns_j121",
+    "strength": "soft",
+    "reason": "能源的合理利用是可持续发展的内容，先学能源的利用与开发。"
+  },
+  {
+    "topicId": "cns_j143",
+    "prerequisiteId": "cns_j134",
+    "strength": "soft",
+    "reason": "维护生态平衡是可持续发展的基础，先学生态系统的稳定性。"
   },
   {
     "topicId": "cne_j062",
