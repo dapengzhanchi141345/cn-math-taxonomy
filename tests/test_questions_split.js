@@ -8,8 +8,8 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const readJson = (p) => JSON.parse(read(p));
-const SUBJECTS = ['math', 'chinese', 'english', 'physics', 'chemistry', 'biology', 'history', 'geography', 'morality', 'science', 'politics'];
-const PREFIX = { cnm_: 'math', cne_: 'english', cnp_: 'physics', cnc_: 'chinese', cns_: 'science', cnd_: 'morality', cnh_: 'history', cng_: 'geography', cnb_: 'biology', cnk_: 'chemistry', cnz_: 'politics' };
+const SUBJECTS = ['math', 'chinese', 'english', 'physics', 'chemistry', 'biology', 'history', 'geography', 'morality', 'science', 'politics', 'ai_literacy'];
+const PREFIX = { cnm_: 'math', cne_: 'english', cnp_: 'physics', cnc_: 'chinese', cns_: 'science', cnd_: 'morality', cnh_: 'history', cng_: 'geography', cnb_: 'biology', cnk_: 'chemistry', cnz_: 'politics', cna_: 'ai_literacy' };
 let passed = 0;
 
 function test(name, fn) {
@@ -29,7 +29,7 @@ topics.forEach((t) => {
 const parts = {};
 SUBJECTS.forEach((s) => { parts[s] = readJson('data/questions/' + s + '.json'); });
 
-test('恰好 11 个学科文件加 index.json', () => {
+test('恰好 12 个学科文件加 index.json', () => {
   const names = fs.readdirSync(path.join(ROOT, 'data/questions')).sort();
   assert.deepStrictEqual(names, SUBJECTS.map((s) => s + '.json').concat(['index.json']).sort());
 });

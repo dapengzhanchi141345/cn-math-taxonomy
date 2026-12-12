@@ -18,6 +18,7 @@
   <url><loc>https://math.pansgo.com/kp/english</loc><priority>0.9</priority></url>
   <url><loc>https://math.pansgo.com/kp/physics</loc><priority>0.9</priority></url>
   <url><loc>https://math.pansgo.com/kp/politics</loc><priority>0.9</priority></url>
+  <url><loc>https://math.pansgo.com/kp/ai_literacy</loc><priority>0.9</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p015</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p022</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnm_p001</loc><priority>0.8</priority></url>
@@ -4394,4 +4395,40 @@
   <url><loc>https://math.pansgo.com/kp/cnz_h151</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnz_h152</loc><priority>0.8</priority></url>
   <url><loc>https://math.pansgo.com/kp/cnz_h153</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_p001</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_p002</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_p003</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_p004</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_p005</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_p006</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_p007</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_p008</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_p009</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_p010</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_p011</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_p012</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_j001</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_j002</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_j003</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_j004</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_j005</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_j006</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_j007</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_j008</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_j009</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_j010</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_j011</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_j012</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_h001</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_h002</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_h003</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_h004</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_h005</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_h006</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_h007</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_h008</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_h009</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_h010</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_h011</loc><priority>0.8</priority></url>
+  <url><loc>https://math.pansgo.com/kp/cna_h012</loc><priority>0.8</priority></url>
 </urlset>

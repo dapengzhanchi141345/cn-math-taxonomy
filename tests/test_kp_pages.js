@@ -27,7 +27,7 @@ const topics = readJson('data/topics.json');
 const deps = readJson('data/dependencies.json');
 const questions = readJson('data/questions.json');
 const byId = new Map(topics.map((t) => [t.id, t]));
-const SUBJECTS = ['math', 'chinese', 'science', 'morality', 'history', 'geography', 'biology', 'chemistry', 'english', 'physics', 'politics'];
+const SUBJECTS = ['math', 'chinese', 'science', 'morality', 'history', 'geography', 'biology', 'chemistry', 'english', 'physics', 'politics', 'ai_literacy'];
 
 let log;
   // 仓根已有 sitemap/robots 时生成器会跳过写 OUT（去重规则），临时挪开保证 OUT 完整；finally 恢复
@@ -44,7 +44,7 @@ try {
     assert.match(log, new RegExp('知识点页：' + topics.length));
   });
 
-  test('总索引与 11 个学科索引页', () => {
+  test('总索引与 12 个学科索引页', () => {
     assert.ok(fs.existsSync(path.join(OUT, 'kp/index.html')));
     for (const s of SUBJECTS) assert.ok(fs.existsSync(path.join(OUT, 'kp', s + '.html')), s);
     const index = fs.readFileSync(path.join(OUT, 'kp/index.html'), 'utf8');
