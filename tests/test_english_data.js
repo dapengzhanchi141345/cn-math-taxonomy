@@ -10,10 +10,10 @@ let passed = 0;
 function test(name, fn) { fn(); passed++; console.log('  ok   ' + name); }
 const toks = (s) => s.replace(/[.!?]$/, '').split(' ');
 
-test('30 天齐全、day 连续、句子不重复', () => {
-  assert.strictEqual(days.length, 30);
+test('天数齐全、day 连续、句子不重复（12-15 上游 30→180 天, 只增不减）', () => {
+  assert.ok(days.length >= 30, '天数不应少于 30, 实际 ' + days.length);
   days.forEach((d, i) => assert.strictEqual(d.day, i + 1));
-  assert.strictEqual(new Set(days.map((d) => d.sentence)).size, 30);
+  assert.strictEqual(new Set(days.map((d) => d.sentence)).size, days.length);
 });
 
 test('第 1–7 天与定稿一致', () => {
@@ -33,10 +33,10 @@ test('字段完整：translation / words / tip / variants / scene / sceneProps /
   });
 });
 
-test('每句 3–6 词；words 逐词覆盖全句且每个词有中文', () => {
+test('每句 3–8 词；words 逐词覆盖全句且每个词有中文（12-15 上限 6→8, 新增 7/8 词比较句与 because 句）', () => {
   days.forEach((d) => {
     const t = toks(d.sentence);
-    assert.ok(t.length >= 3 && t.length <= 6, d.sentence);
+    assert.ok(t.length >= 3 && t.length <= 8, d.sentence);
     assert.deepStrictEqual(d.words.map((w) => w.en), t, 'words 覆盖 ' + d.sentence);
     d.words.forEach((w) => assert.ok(w.zh && w.zh.length, d.sentence + ' ' + w.en));
   });
