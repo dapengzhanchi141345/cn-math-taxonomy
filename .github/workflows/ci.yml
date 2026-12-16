@@ -60,6 +60,8 @@ jobs:
         run: python3 tests/test_verify_exact.py
       - name: 对数底数写法
         run: python3 tests/test_log_base_notation.py
+      - name: 编程学科完整性
+        run: python3 tests/test_coding_subject.py
       - name: Node 测试 test_activity
         run: node tests/test_activity.js
       - name: Node 测试 test_api

@@ -27,7 +27,7 @@ const topics = readJson('data/topics.json');
 const deps = readJson('data/dependencies.json');
 const questions = readJson('data/questions.json');
 const byId = new Map(topics.map((t) => [t.id, t]));
-const SUBJECTS = ['math', 'chinese', 'science', 'morality', 'history', 'geography', 'biology', 'chemistry', 'english', 'physics', 'politics', 'ai_literacy'];
+const SUBJECTS = ['math', 'chinese', 'science', 'morality', 'history', 'geography', 'biology', 'chemistry', 'english', 'physics', 'politics', 'ai_literacy', 'coding']; // 12-16 增 coding（编程启蒙 cnpr_ 10 点）
 
 let log;
   // 仓根已有 sitemap/robots 时生成器会跳过写 OUT（去重规则），临时挪开保证 OUT 完整；finally 恢复
@@ -38,7 +38,8 @@ try {
   const log2 = execFileSync(process.execPath, [path.join(ROOT, 'scripts/gen-kp-pages.mjs'), '--out', OUT + '-b'], { encoding: 'utf8' });
 
   test('知识点页数等于 topics 条数', () => {
-    const files = fs.readdirSync(path.join(OUT, 'kp')).filter((f) => /^[a-z]{3}_[a-z0-9]+\.html$/.test(f));
+    // 12-16：编程启蒙 cnpr_ 为 4 字母前缀，页数统计须放宽至 3–4 字母（否则 10 新页漏计）
+    const files = fs.readdirSync(path.join(OUT, 'kp')).filter((f) => /^[a-z]{3,4}_[a-z0-9]+\.html$/.test(f));
     assert.equal(files.length, topics.length);
     for (const t of topics) assert.ok(fs.existsSync(path.join(OUT, 'kp', t.id + '.html')), t.id);
     assert.match(log, new RegExp('知识点页：' + topics.length));
