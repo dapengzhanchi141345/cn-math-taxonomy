@@ -152,11 +152,21 @@ test('topics.json 不含任何 mappings 字段', () => {
   assert.equal(withMappings.length, 0);
 });
 
-test('旧的下划线对照文件仍在，且不被新文件取代', () => {
-  for (const fn of ['hujiao_math.json', 'hujiao_math.example.json', 'sujiao_math.json', 'sd54_math.json', 'yilin_english.json']) {
-    const d = JSON.parse(fs.readFileSync(path.join(MAP_DIR, fn), 'utf8'));
+test('旧命名草稿：上游 12-16 已删（499435b6 14:30Z/14:42Z），新命名文件单源；.example 示范与其他旧对照仍在', () => {
+  // 12-16 wave2 随上游 499435b6 删除旧下划线草稿：hujiao_math.json（14:30Z，已迁入 hujiao-math.json）
+  // 与 sujiao_math.json（14:42Z，已迁入 sujiao-math.json）。两处均为草稿合并/取代，不是数据丢失。
+  // 保留稳定不变式（不再钉死已删除文件存在）：
+  //  1) 新命名文件为唯一源，旧命名文件不得残留（否则会有两份对照，且可能被旧代码读取）
+  //  2) .example 仍是 status=example 示范（不得冒充真实对照），sd54_math/yilin_english 等旧对照仍在
+  for (const fn of ['hujiao_math.example.json', 'sd54_math.json', 'yilin_english.json']) {
+    const p = path.join(MAP_DIR, fn);
+    assert.ok(fs.existsSync(p), fn + ' 应仍在');
+    const d = JSON.parse(fs.readFileSync(p, 'utf8'));
     assert.ok(Array.isArray(d.entries) && d.entries.length > 0, fn);
     assert.ok(typeof d.edition === 'string', fn);
+  }
+  for (const fn of ['hujiao_math.json', 'sujiao_math.json']) {
+    assert.ok(!fs.existsSync(path.join(MAP_DIR, fn)), fn + ' 已随上游删除（12-16 迁入新命名），不得恢复残留副本');
   }
 });
 
@@ -177,14 +187,14 @@ test('sw.js：壳含 edition.js，预缓存数据含映射文件，路径与页�
   });
 });
 
-test('迁入的草稿：新文件条目数不少于旧文件，全部落点年级在 1–5，status 为 draft，旧对比文件原样保留', () => {
-  const old = JSON.parse(fs.readFileSync(path.join(MAP_DIR, 'hujiao_math.json'), 'utf8'));
-  // 上游已让新草稿演化超出旧快照（新增条目、落点重映射，字段值不再逐条一致）；
-  // 保留稳定不变式：条目只增不减、年级合法、draft 状态、source 含旧路径、旧文件未被覆盖
-  assert.ok(Object.keys(map.entries).length >= old.entries.length, '新文件条目数不应少于旧文件');
-  for (const [id, e] of Object.entries(map.entries)) assert.ok(e.grade >= 1 && e.grade <= 5, id + ' 年级越界');
+test('迁入的草稿：新命名文件为 draft、条目非空且年级合法；.example 不冒充真实对照', () => {
+  // 旧对比文件 hujiao_math.json 已随上游 12-16 删除（见上），不再作为比较基线；
+  // 保留稳定不变式：新文件仍是 draft、非空、年级 1–5，示范文件 status=example。
   assert.equal(map.status, 'draft');
-  assert.ok(fs.existsSync(path.join(MAP_DIR, 'hujiao_math.json')), '旧对比文件应原样保留');
+  assert.ok(Object.keys(map.entries).length > 0);
+  for (const [id, e] of Object.entries(map.entries)) assert.ok(e.grade >= 1 && e.grade <= 5, id + ' 年级越界');
+  const ex = JSON.parse(fs.readFileSync(path.join(MAP_DIR, 'hujiao_math.example.json'), 'utf8'));
+  assert.equal(ex.status, 'example', '示范文件不得冒充真实对照');
 });
 
 test('人教六年级的点已对照到沪教 1–5 年级的，落点年级不是 6', () => {
