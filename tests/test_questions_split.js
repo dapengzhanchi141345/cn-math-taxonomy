@@ -8,8 +8,8 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const readJson = (p) => JSON.parse(read(p));
-const SUBJECTS = ['math', 'chinese', 'english', 'physics', 'chemistry', 'biology', 'history', 'geography', 'morality', 'science', 'politics', 'ai_literacy'];
-const PREFIX = { cnm_: 'math', cne_: 'english', cnp_: 'physics', cnc_: 'chinese', cns_: 'science', cnd_: 'morality', cnh_: 'history', cng_: 'geography', cnb_: 'biology', cnk_: 'chemistry', cnz_: 'politics', cna_: 'ai_literacy' };
+const SUBJECTS = ['math', 'chinese', 'english', 'physics', 'chemistry', 'biology', 'history', 'geography', 'morality', 'science', 'politics', 'ai_literacy', 'coding']; // 12-16 增 coding（编程启蒙 cnpr_ 10 题）
+const PREFIX = { cnm_: 'math', cne_: 'english', cnp_: 'physics', cnc_: 'chinese', cns_: 'science', cnd_: 'morality', cnh_: 'history', cng_: 'geography', cnb_: 'biology', cnk_: 'chemistry', cnz_: 'politics', cna_: 'ai_literacy', cnpr_: 'coding' };
 let passed = 0;
 
 function test(name, fn) {
@@ -29,7 +29,7 @@ topics.forEach((t) => {
 const parts = {};
 SUBJECTS.forEach((s) => { parts[s] = readJson('data/questions/' + s + '.json'); });
 
-test('恰好 12 个学科文件加 index.json', () => {
+test('恰好 13 个学科文件加 index.json', () => {
   const names = fs.readdirSync(path.join(ROOT, 'data/questions')).sort();
   assert.deepStrictEqual(names, SUBJECTS.map((s) => s + '.json').concat(['index.json']).sort());
 });

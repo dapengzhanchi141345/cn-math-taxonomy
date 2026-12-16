@@ -54,7 +54,7 @@ try {
       assert.ok(index.includes(`href="/kp/${s}"`), s);
       assert.ok(index.includes(`${n} 个知识点`), s + ' 数量');
       const sp = fs.readFileSync(path.join(OUT, 'kp', s + '.html'), 'utf8');
-      const links = sp.match(/<a href="\/kp\/[a-z]{3}_[a-z0-9]+">/g) || [];
+      const links = sp.match(/<a href="\/kp\/[a-z]{3,4}_[a-z0-9]+">/g) || [];
       assert.equal(links.length, n, s + ' 学科页链接数');
     }
   });
