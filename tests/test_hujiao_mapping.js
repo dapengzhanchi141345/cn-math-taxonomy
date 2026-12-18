@@ -152,22 +152,30 @@ test('topics.json 不含任何 mappings 字段', () => {
   assert.equal(withMappings.length, 0);
 });
 
-test('旧命名草稿：上游 12-16 已删（499435b6 14:30Z/14:42Z），新命名文件单源；.example 示范与其他旧对照仍在', () => {
+test('旧命名草稿：上游 12-16 已删（499435b6 14:30Z/14:42Z）+ 12-18 译林草稿迁运行时（dd766a1b）；新命名文件单源，.example 示范与其他旧对照仍在', () => {
   // 12-16 wave2 随上游 499435b6 删除旧下划线草稿：hujiao_math.json（14:30Z，已迁入 hujiao-math.json）
-  // 与 sujiao_math.json（14:42Z，已迁入 sujiao-math.json）。两处均为草稿合并/取代，不是数据丢失。
+  // 与 sujiao_math.json（14:42Z，已迁入 sujiao-math.json）。12-18 dd766a1b 将 yilin_english.json
+  // 迁为运行时映射 yilin-english.json（译林版小学英语 230 落点，grade 3–6）。三处均为草稿合并/取代，不是数据丢失。
   // 保留稳定不变式（不再钉死已删除文件存在）：
   //  1) 新命名文件为唯一源，旧命名文件不得残留（否则会有两份对照，且可能被旧代码读取）
-  //  2) .example 仍是 status=example 示范（不得冒充真实对照），sd54_math/yilin_english 等旧对照仍在
-  for (const fn of ['hujiao_math.example.json', 'sd54_math.json', 'yilin_english.json']) {
+  //  2) .example 仍是 status=example 示范（不得冒充真实对照），sd54_math 等旧对照仍在
+  for (const fn of ['hujiao_math.example.json', 'sd54_math.json']) {
     const p = path.join(MAP_DIR, fn);
     assert.ok(fs.existsSync(p), fn + ' 应仍在');
     const d = JSON.parse(fs.readFileSync(p, 'utf8'));
     assert.ok(Array.isArray(d.entries) && d.entries.length > 0, fn);
     assert.ok(typeof d.edition === 'string', fn);
   }
-  for (const fn of ['hujiao_math.json', 'sujiao_math.json']) {
-    assert.ok(!fs.existsSync(path.join(MAP_DIR, fn)), fn + ' 已随上游删除（12-16 迁入新命名），不得恢复残留副本');
+  for (const fn of ['hujiao_math.json', 'sujiao_math.json', 'yilin_english.json']) {
+    assert.ok(!fs.existsSync(path.join(MAP_DIR, fn)), fn + ' 已随上游删除/迁走（12-16/12-18 迁入新命名），不得恢复残留副本');
   }
+  // yilin-english.json（12-18 迁运行时）：译林版小学英语，entries 以 topicId 为键，只增不减
+  const y = JSON.parse(fs.readFileSync(path.join(MAP_DIR, 'yilin-english.json'), 'utf8'));
+  assert.equal(y.version, 'yilin');
+  assert.equal(y.subject, 'english');
+  assert.equal(y.stage, 'primary');
+  assert.ok(Object.keys(y.entries).length >= 230, 'yilin-english entries 只增不减（12-18 基线 230）');
+  for (const [id, e] of Object.entries(y.entries)) assert.ok(e.grade >= 3 && e.grade <= 6, id + ' 译林小学年级越界（3–6）');
 });
 
 test('sw.js：壳含 edition.js，预缓存数据含映射文件，路径与页面请求的是同一个 URL', () => {
