@@ -1103,7 +1103,8 @@ test('题库：初中地理有内联示意图', () => {
 
 test('题库：初中化学有内联示意图', () => {
   const chem = questions.filter((q) => String(q.topicId || '').startsWith('cnk_j') && q.figure);
-  assert.ok(chem.length >= 35 && chem.length <= 50, '化学配图题数 ' + chem.length);
+  // 12-29 上游 fig_batch4-10 扩充配图（实际 58）：只增不减，原 35..50 上限取消，保留下限防回退
+  assert.ok(chem.length >= 35, '化学配图题数 ' + chem.length);
   ['cnk_j010_q1', 'cnk_j007_q2', 'cnk_j024_q1'].forEach((id) => {
     const q = questions.find((item) => item.id === id);
     assert.ok(q && q.figure && q.figure.indexOf('currentColor') > 0, id);
