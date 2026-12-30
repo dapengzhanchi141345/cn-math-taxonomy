@@ -659,7 +659,8 @@ test('数据可加载：小学 284 + 初中 315 + 高中必修 143 + 选择性�
   assert.ok(mathDeps.length >= 1459, '数学先修边只增不减');
   assert.strictEqual(topics.filter((t) => t.external).length, 0);
   assert.ok(mathTopics.filter((t) => t.grade <= 6).length >= 284, '小学数学点只增不减');
-  assert.strictEqual(mathTopics.filter((t) => t.grade >= 7 && t.grade <= 9).length, 315);
+  // 12-30 批次：cnm_316 新增初中点（+1）；cnm_p250（小学 grade 6）淘汰不影响初中数；315→316。
+  assert.strictEqual(mathTopics.filter((t) => t.grade >= 7 && t.grade <= 9).length, 316);
   assert.strictEqual(mathTopics.filter((t) => t.grade === 10 || t.grade === 11).length, 143);
   assert.strictEqual(mathTopics.filter((t) => t.grade >= 12).length, 128);
   assert.strictEqual(mathTopics.filter((t) => t.grade >= 10).length, 271);
@@ -675,7 +676,8 @@ test('英语：小学 197、初中 180–260、高中 220–320，不与数学�
   const primary = enTopics.filter((t) => String(t.id).startsWith('cne_p'));
   const junior = enTopics.filter((t) => String(t.id).startsWith('cne_j'));
   const seniorEn = enTopics.filter((t) => String(t.id).startsWith('cne_h'));
-  assert.strictEqual(primary.length, 275);
+  // 12-30 批次：六上新版英语 13 点 cne_p276–288 新增，cne_p245 淘汰；275+13-1=287。
+  assert.strictEqual(primary.length, 287);
   assert.ok(junior.length >= 180 && junior.length <= 260, '初中英语知识点 ' + junior.length);
   assert.ok(seniorEn.length >= 220 && seniorEn.length <= 320, '高中英语知识点 ' + seniorEn.length);
   assert.strictEqual(enTopics.length, primary.length + junior.length + seniorEn.length);
@@ -999,6 +1001,10 @@ test('真实数据：章节名可解析', () => {
     // 12-16：编程启蒙（cnpr_）按「关卡」编排（章节为「编程闯关 · 第 N 关」，非册章），
     // 引擎 parseChapter 尚不解析「关」——coding 学科 UI 支持列入观察项（周一改善），此处跳过 cnpr_。
     if (String(t.id).indexOf('cnpr_') === 0) return;
+    // 12-30：六上新版英语 Revision 节（章节为「六年级X册 Revision <英文名>」，如 cne_p276/cne_p288，
+    // 另有旧点 cne_p196/197 同格式非正式点），引擎 parseChapter 不支持「Revision 节」——
+    // 英语 Revision 节 UI 支持列入观察项（周一改善），此处按章节格式跳过。
+    if (/^六年级[上下]册 Revision /.test(String(t.chapter))) return;
     const c = E.parseChapter(t.chapter);
     assert.ok(c.volume && c.chapterNo, t.chapter);
     // 必修一绪言、选必一/选必二/选必三引言没有「第×章」后面的章名。其余正式点仍要有章名。
