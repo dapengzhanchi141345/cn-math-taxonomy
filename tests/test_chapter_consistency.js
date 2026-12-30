@@ -42,10 +42,10 @@ test('同一册内同一单元号不对应两个单元名', () => {
    * docs/grade6-en-math-new-catalog-20261229.md 明示「五下整册其余旧点待 2027 春原书上架后统一换版、单元名标注待原书核对」。
    * 白名单只增不减（12-11 惯例）：仅放行这 4 个键；出现白名单外新冲突仍 fail，换版后应从名单移除。 */
   const KNOWN_CONFLICTS_1230 = new Set([
-    'english | 五年级下册 | 第1单元',
-    'english | 五年级下册 | 第2单元',
-    'english | 五年级下册 | 第5单元',
-    'english | 五年级下册 | 第6单元',
+    'english | 五下 | 第1单元',
+    'english | 五下 | 第2单元',
+    'english | 五下 | 第5单元',
+    'english | 五下 | 第6单元',
   ]);
   assert.ok(KNOWN_CONFLICTS_1230.size <= 4, '12-30 过渡白名单只增不减，上限 4');
   const seen = new Map();
