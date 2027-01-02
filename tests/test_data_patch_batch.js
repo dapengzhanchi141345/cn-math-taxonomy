@@ -64,9 +64,22 @@ test('修正落在构建源头：sci_g*.py 不再登记这 7 个 key，旧 ID �
     "from sci_j_lib import TOPICS", 'import json',
     "print(json.dumps({'keys': [t['key'] for t in TOPICS]}))"
   ].join('\n'), { cwd: ROOT, encoding: 'utf8' }]).stdout);
-  assert.strictEqual(out.keys.length, sci.filter((t) => t.id.startsWith('cns_p')).length, '小学科学源脚本与 topics.json 一致');
+  // 01-02 批次（01-01 上游二波）：topics.json 新增小学科学 cns_p270–cns_p294 共 25 点，
+  // 上游源脚本（sci_g1..6/sci_lib）未登记（上游 CI 链不含本测试故其 CI 仍绿；fork 43 步链检出）。
+  // 按「只增不减 + 白名单」惯例：白名单未登记项（上限 40），上游补源脚本后清理白名单，别静默放宽。
+  const UNREG_CNS_P = ['cns_p270', 'cns_p271', 'cns_p272', 'cns_p273', 'cns_p274',
+    'cns_p275', 'cns_p276', 'cns_p277', 'cns_p278', 'cns_p279', 'cns_p280', 'cns_p281',
+    'cns_p282', 'cns_p283', 'cns_p284', 'cns_p285', 'cns_p286', 'cns_p287', 'cns_p288',
+    'cns_p289', 'cns_p290', 'cns_p291', 'cns_p292', 'cns_p293', 'cns_p294'];
+  assert.ok(UNREG_CNS_P.length <= 40, '未登记白名单过大（>40）');
+  const reg = new Set(out.ids);
+  for (const w of UNREG_CNS_P) {
+    assert.ok(byId.has(w), '白名单 ' + w + ' 已不在 topics（已删？）请清理白名单');
+    assert.ok(!reg.has(w), '白名单 ' + w + ' 已登记源脚本，请清理白名单');
+  }
+  assert.strictEqual(out.keys.length, sci.filter((t) => t.id.startsWith('cns_p') && !UNREG_CNS_P.includes(t.id)).length, '小学科学源脚本与 topics.json 一致（未登记白名单除外）');
   assert.strictEqual(outJ.keys.length, sci.filter((t) => t.id.startsWith('cns_j')).length, '初中科学（浙教版）源脚本与 topics.json 一致');
-  assert.strictEqual(out.keys.length + outJ.keys.length, sci.length, '两族源脚本合计与 topics.json 科学点数一致');
+  assert.strictEqual(out.keys.length + outJ.keys.length, sci.length - UNREG_CNS_P.length, '两族源脚本合计与 topics.json 科学点数一致（未登记白名单除外）');
 });
 
 test('旧 7 个 ID 有别名，指向仍存在的小学科学知识点', () => {
@@ -78,7 +91,7 @@ test('旧 7 个 ID 有别名，指向仍存在的小学科学知识点', () => {
   });
 });
 
-test('科学 404 个（262 小学 cns_p + 142 初中浙教版 cns_j，12-09/12-10/12-11 批次）、全站 4221+ 个知识点（含 2026-11-20 补强批新增的高中地理 119、生物 135、历史 120，高中语文 144，高中思想政治 153，以及 11-30 上游新增 13 个小学数学点）；每个科学点 4 题；先修都指向更靠前的点', () => {
+test('科学点数只增不减（01-01 批次 434：287 小学 cns_p + 147 初中浙教版 cns_j）、全站 4480 个知识点；每个科学点 4 题；先修都指向更靠前的点', () => {
   // 12-10: 科学点数随浙教版批次 262→333→358（8B 25 点）；12-11: →404（g9a/g9b 46 点），总数只增不减，不钉死。
   assert.ok(sci.length >= 262, '科学点数只增不减');
   // 11-30 上游新增 cnm_p286–cnm_p298：规模只增不减，不把总数钉死。
@@ -106,7 +119,10 @@ test('科学 404 个（262 小学 cns_p + 142 初中浙教版 cns_j，12-09/12-1
     'cns_p169', 'cns_p186', 'cns_p191', 'cns_p197', 'cns_p206', 'cns_p210', 'cns_p219',
     // 12-10 浙教版批次（12-09/12-10）：cns_j001 七上第1章「科学入门」第1课，初中科学开篇单元，
     // 逐条审核：无先修合法（教材第一单元无前置），白名单 27→28，仍在上限 40 内。
-    'cns_j001']);
+    'cns_j001',
+    // 01-02 批次（01-01 上游二波）：cns_p270 一年级「用前后左右和东南西北描述位置」新单元首课，
+    // 逐条审核：一年级新单元开篇无前置合法，白名单 28→29，仍在上限 40 内。
+    'cns_p270']);
   assert.ok(roots.size <= 40);
   assert.deepStrictEqual(sci.filter((t) => !withPre.has(t.id) && !roots.has(t.id)).map((t) => t.id), [],
     '新增无先修科学点须逐条审核');

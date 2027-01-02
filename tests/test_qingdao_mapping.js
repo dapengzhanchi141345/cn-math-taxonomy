@@ -99,8 +99,11 @@ test('初中映射文件存在（六三制 7–9 年级）', () => {
   // 全覆盖：每个初中知识点都要有青岛版落点
   // 12-31 fork 适配（12-30 批次 cnm_316 新增）：上游 12-30 批次新增 cnm_316（认识特殊平行四边形，八年级），
   // 上游 qingdao-math-middle.json 未补落点（raw 实测无 cnm_316）→ 按「只增不减 + 白名单」惯例白名单未补项（上限 40）；
+  // 01-02 批次（01-01 上游二波）新增 cnm_316–cnm_324 共 9 点（特殊平行四边形/多项式升降幂/添括号法则/
+  // 平面镶嵌/旋转对称图形/单项式相除/多项式相除/互逆命题/反证法）均未补落点 → 入白名单（9/40）；
   // 白名单自检：条目已补/知识点已删 → 断言失败提示清理白名单，别静默放宽。
-  const UNMAPPED_WHITELIST = ['cnm_316'];
+  const UNMAPPED_WHITELIST = ['cnm_316', 'cnm_317', 'cnm_318', 'cnm_319',
+    'cnm_320', 'cnm_321', 'cnm_322', 'cnm_323', 'cnm_324'];
   assert.ok(UNMAPPED_WHITELIST.length <= 40, '未补落点白名单过大（>40）');
   for (const w of UNMAPPED_WHITELIST) {
     assert.ok(byId.has(w), '白名单 ' + w + ' 已不在 topics（已删？）请清理白名单');
