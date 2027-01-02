@@ -71,7 +71,14 @@ test('修正落在构建源头：sci_g*.py 不再登记这 7 个 key，旧 ID �
     'cns_p275', 'cns_p276', 'cns_p277', 'cns_p278', 'cns_p279', 'cns_p280', 'cns_p281',
     'cns_p282', 'cns_p283', 'cns_p284', 'cns_p285', 'cns_p286', 'cns_p287', 'cns_p288',
     'cns_p289', 'cns_p290', 'cns_p291', 'cns_p292', 'cns_p293', 'cns_p294'];
-  assert.ok(UNREG_CNS_P.length <= 40, '未登记白名单过大（>40）');
+  // 01-02 三波（c75e3c78）：苏教版小学科学新点 cns_p295–cns_p320 共 26 点，上游源脚本（sci_g1..6/sci_lib）
+  // 仍未登记（上游纯数据仓 CI 不含本测试，fork 43 步链检出）——按「只增不减 + 白名单」惯例逐条审核后扩充。
+  UNREG_CNS_P.push('cns_p295', 'cns_p296', 'cns_p297', 'cns_p298', 'cns_p299',
+    'cns_p300', 'cns_p301', 'cns_p302', 'cns_p303', 'cns_p304', 'cns_p305',
+    'cns_p306', 'cns_p307', 'cns_p308', 'cns_p309', 'cns_p310', 'cns_p311',
+    'cns_p312', 'cns_p313', 'cns_p314', 'cns_p315', 'cns_p316', 'cns_p317',
+    'cns_p318', 'cns_p319', 'cns_p320');
+  assert.ok(UNREG_CNS_P.length <= 60, '未登记白名单过大（>60；51=01-01 批 25 + 01-02 三波 26，上限随白名单只增）');
   const reg = new Set(out.ids);
   for (const w of UNREG_CNS_P) {
     assert.ok(byId.has(w), '白名单 ' + w + ' 已不在 topics（已删？）请清理白名单');
@@ -91,7 +98,7 @@ test('旧 7 个 ID 有别名，指向仍存在的小学科学知识点', () => {
   });
 });
 
-test('科学点数只增不减（01-01 批次 434：287 小学 cns_p + 147 初中浙教版 cns_j）、全站 4480 个知识点；每个科学点 4 题；先修都指向更靠前的点', () => {
+test('科学点数只增不减（01-02 三波 460：313 小学 cns_p + 147 初中浙教版 cns_j）、全站 4538 个知识点；每个科学点 4 题；先修都指向更靠前的点', () => {
   // 12-10: 科学点数随浙教版批次 262→333→358（8B 25 点）；12-11: →404（g9a/g9b 46 点），总数只增不减，不钉死。
   assert.ok(sci.length >= 262, '科学点数只增不减');
   // 11-30 上游新增 cnm_p286–cnm_p298：规模只增不减，不把总数钉死。
